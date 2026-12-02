@@ -24,7 +24,7 @@ The site is the record of one person's path, from Guitar Center helpdesk through
 
 - Astro 5, Tailwind 4, static output in `dist`. `site` is `https://coltonfouch.com`. Sitemap integration stays.
 - Routes stay `/` and `/case-studies/{zero-touch,platform-sso,live-streaming,patch-automation,content-caching}`.
-- Hosting cutover is Cloudflare Pages. This change does not edit `CNAME` or the GitHub Pages workflow.
+- Hosting is Cloudflare Pages (project `coltonfouch`). `.github/workflows/deploy.yml` deploys `main` to production and same-repo PRs to noindex previews; it needs the `CLOUDFLARE_API_TOKEN` repo secret. Response headers live in `public/_headers`.
 - `npm ci && npm run build` must succeed on Node 22.
 - Factual copy, metrics, roles, and the email stay. No new claims or metrics.
 - Raw hex colors are allowed only in `src/styles/tokens.css`. The build fails otherwise.
@@ -35,7 +35,7 @@ FOUCH brand system supplied with this rebrand (guide text is v2.3.0; the cream a
 
 ## Evidence on Hand
 
-Live copy is in `src/pages` and `src/components`. Portrait: `public/assets/colton.jpg`. Brand marks and the cream avatar are in `public/brand/`. Do not invent customers, benchmarks, or resume claims that are not already in those files.
+Live copy is in `src/pages` and `src/components`. Brand marks and the cream avatar are in `public/brand/`. Do not invent customers, benchmarks, or resume claims that are not already in those files.
 
 ## Product Principles
 

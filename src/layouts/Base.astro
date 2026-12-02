@@ -13,16 +13,7 @@ const siteUrl = "https://coltonfouch.com";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem("fouch-theme");
-          if (stored === "light" || stored === "dark") {
-            document.documentElement.setAttribute("data-theme", stored);
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script is:inline src="/theme-init.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -41,6 +32,7 @@ const siteUrl = "https://coltonfouch.com";
     <meta name="twitter:description" content={description} />
     {image && <meta name="twitter:image" content={new URL(image, siteUrl).href} />}
 
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href={Astro.url.href} />
   </head>
   <body>

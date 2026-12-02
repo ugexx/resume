@@ -7,6 +7,14 @@ export default defineConfig({
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Emit every script as a file so the CSP can stay script-src 'self'
+      // with no 'unsafe-inline' or hashes to maintain.
+      assetsInlineLimit: 0,
+    },
+  },
+  build: {
+    inlineStylesheets: "never",
   },
   markdown: {
     shikiConfig: {

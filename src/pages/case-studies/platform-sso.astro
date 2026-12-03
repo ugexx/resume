@@ -2,7 +2,7 @@
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 
 const title = "Platform SSO & Identity";
-const description = "Mac sign-in moved from passwords to Touch ID, with keys held in the Secure Enclave, using Platform SSO, Jamf Connect, and Entra ID.";
+const description = "I moved 500+ Macs from passwords to Touch ID sign-in with Platform SSO, with the key held in the Secure Enclave.";
 const metric = "Passwordless";
 const metricLabel = "Authentication";
 ---
@@ -12,7 +12,7 @@ const metricLabel = "Authentication";
     <div>
       <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
       <p class="text-[16px] text-text-dim leading-[1.75]">
-        Our 1,500+ Macs used passwords synced through Jamf Connect. Password resets were our #1 ticket type. People forgot passwords, got locked out, picked weak ones, and sometimes shared them. Setting up passwords also slowed down onboarding.
+        Our Macs used passwords synced through Jamf Connect. Password resets were our #1 ticket type. People forgot passwords, got locked out, picked weak ones, and sometimes shared them. Setting up passwords also slowed down onboarding.
       </p>
     </div>
 
@@ -102,7 +102,7 @@ const metricLabel = "Authentication";
         <li><strong class="text-text">Phase 1, Jamf Connect:</strong> Put Jamf Connect on every Mac, with Entra ID as the identity provider and local accounts synced to cloud credentials.</li>
         <li><strong class="text-text">Phase 2, Platform SSO config:</strong> Built the Platform SSO payloads in Jamf Pro for Macs on Ventura or later, and registered the SSO extension with Entra ID.</li>
         <li><strong class="text-text">Phase 3, pilot:</strong> 50 people, IT plus early adopters. We watched sign-in success rates, tickets, and what people told us.</li>
-        <li><strong class="text-text">Phase 4, everyone:</strong> All 1,500+ Macs over four weeks, with Slack announcements, docs, and office hours.</li>
+        <li><strong class="text-text">Phase 4, everyone:</strong> The rest of the fleet over four weeks, 500+ Macs in total, with Slack announcements, docs, and office hours.</li>
       </ul>
     </div>
 

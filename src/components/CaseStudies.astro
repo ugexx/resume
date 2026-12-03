@@ -10,16 +10,16 @@ interface CaseStudy {
 const studies: CaseStudy[] = [
   {
     slug: "zero-touch",
-    title: "Zero-Touch Deployments",
-    summary: "Macs ship straight to new hires and set themselves up. No more manual imaging.",
-    outcome: "Provisioning cut from hours to under 20 minutes",
+    title: "Secure-by-Default Provisioning",
+    summary: "Every Mac enrolls on first boot with FileVault on and security baselines applied. No more imaging.",
+    outcome: "Setup cut from 2–4 hours to under 20 minutes",
     tags: ["Jamf Pro", "Apple Business Manager", "macOS", "Bash"],
   },
   {
     slug: "platform-sso",
     title: "Platform SSO & Identity",
     summary: "Touch ID sign-in backed by the Secure Enclave, and admin rights only when someone needs them.",
-    outcome: "Passwordless sign-in, enterprise-wide",
+    outcome: "500+ Macs on passwordless sign-in",
     tags: ["Jamf Connect", "Platform SSO", "Entra ID"],
   },
   {
@@ -31,16 +31,16 @@ const studies: CaseStudy[] = [
   },
   {
     slug: "patch-automation",
-    title: "Patch Automation",
-    summary: "Patches roll out in rings, and compliance reports itself.",
-    outcome: "Hands-off patch compliance across the fleet",
-    tags: ["Jamf Pro", "macOS", "iOS"],
+    title: "Patch Compliance",
+    summary: "Jamf App Catalog for third-party apps, and deadlines for macOS updates.",
+    outcome: "First year every Mac ran the same macOS",
+    tags: ["Jamf Pro", "App Catalog", "macOS"],
   },
   {
     slug: "content-caching",
     title: "Content Caching",
-    summary: "Local caches so a macOS update downloads once per office, not once per Mac.",
-    outcome: "Lower WAN bandwidth, faster installs",
+    summary: "A local cache at headquarters so a macOS update downloads once, not once per Mac.",
+    outcome: "Less update traffic at headquarters",
     tags: ["Content Caching", "DNS/DHCP", "Networking"],
   },
 ];

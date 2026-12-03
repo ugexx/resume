@@ -1,10 +1,10 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 
-const title = "Content Caching Infrastructure";
-const description = "Apple Content Caching at headquarters and our biggest offices, so a macOS update downloads once per office instead of once per Mac.";
-const metric = "WAN ↓";
-const metricLabel = "Bandwidth reduction";
+const title = "Content Caching";
+const description = "Apple Content Caching at headquarters, so a macOS update downloads once instead of once per Mac.";
+const metric = "Local";
+const metricLabel = "macOS updates at HQ";
 ---
 
 <CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
@@ -12,42 +12,23 @@ const metricLabel = "Bandwidth reduction";
     <div>
       <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
       <p class="text-[16px] text-text-dim leading-[1.75]">
-        We have 1,500+ Macs, and every update and App Store download came over the WAN. A major macOS release is 12GB or more, and hundreds of Macs pulled it in the same week. Smaller offices got hit hardest: some updates took hours or failed. The network team listed software delivery as one of the biggest users of WAN bandwidth.
+        Every macOS update and App Store download at headquarters came over the internet connection, once for each Mac. A major macOS release is 12GB or more.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
+      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">What I did</h2>
       <p class="text-[16px] text-text-dim leading-[1.75]">
-        I turned on Apple Content Caching at headquarters and the largest remote offices. It's built into macOS and keeps a local copy of updates, App Store downloads, and iCloud data. The first Mac downloads an update from Apple, and every Mac after it pulls from the local copy. It costs nothing extra.
+        I set up Apple Content Caching at headquarters. It's built into macOS: the first Mac downloads an update from Apple, and every Mac after it pulls from the local copy. Macs find the cache on their own, as long as DNS is set up so they can resolve it.
       </p>
-    </div>
-
-    <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
-      <ul class="space-y-3 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
-        <li><strong class="text-text">Server Placement:</strong> Dedicated Mac minis at headquarters and three regional offices, each serving its own subnet.</li>
-        <li><strong class="text-text">DNS/DHCP Configuration:</strong> Set up DNS so Macs find their local cache on their own through Apple's discovery.</li>
-        <li><strong class="text-text">Cache Sizing:</strong> 500GB to 1TB per server, enough for the current macOS installer, Xcode updates, and common apps.</li>
-        <li><strong class="text-text">Monitoring:</strong> Cache hit rate, bandwidth saved, and disk use reported in Jamf Pro.</li>
-      </ul>
     </div>
 
     <div>
       <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
       <ul class="space-y-2 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
-        <li>Major macOS releases <strong class="text-text">no longer max out branch office links</strong>.</li>
-        <li>Software delivery times improved <strong class="text-text">3–5x</strong> for devices on cached networks.</li>
-        <li>Remote offices with limited bandwidth <strong class="text-text">no longer blocked</strong> by large updates.</li>
-        <li><strong class="text-text">No added cost</strong>. It's built into macOS and ran on Mac minis we already had.</li>
+        <li>Big macOS updates <strong class="text-text">download once at headquarters</strong> instead of once per Mac.</li>
+        <li><strong class="text-text">No added software cost</strong>. It's built into macOS.</li>
       </ul>
-    </div>
-
-    <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
-        Not many companies use Content Caching, and they should. Two things to get right: DNS, because Macs have to resolve the cache server's hostname, and disk size, because too small and the cache keeps evicting, too big and you waste the disk. Watching hit rates in Jamf told us how big each one needed to be. Offices with fewer than 20 Macs didn't gain much, so we focused on offices with 50 or more.
-      </p>
     </div>
 
     <ul class="tags" aria-label="Stack">

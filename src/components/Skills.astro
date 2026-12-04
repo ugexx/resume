@@ -5,15 +5,13 @@ interface Skill {
 }
 
 const skills: Skill[] = [
-  { cat: "MDM", items: ["Jamf Pro", "Jamf Connect", "Intune", "SCCM", "Apple Business Manager"] },
-  { cat: "Platforms", items: ["macOS", "iOS/iPadOS", "Windows", "Apple Silicon"] },
-  { cat: "Identity", items: ["Entra ID", "Active Directory", "Platform SSO", "Secure Enclave"] },
-  { cat: "Network", items: ["Palo Alto", "DNS/DHCP", "SSL Inspection", "Content Caching"] },
-  { cat: "Automation", items: ["PowerShell", "Bash", "Copilot Studio", "1Password CLI"] },
-  { cat: "Production", items: ["OBS Studio", "ProPresenter", "Microsoft Teams", "A/V Hardware"] },
+  { cat: "Identity & access management", items: ["Entra ID", "Conditional Access", "MFA", "Platform SSO", "Jamf Connect", "Active Directory", "Secure Enclave", "Bitwarden"] },
+  { cat: "Endpoint security", items: ["Jamf Pro", "Intune", "SCCM", "FileVault", "Compliance baselines", "Patch management", "Apple Business Manager", "macOS", "iOS", "Windows"] },
+  { cat: "Network", items: ["Palo Alto Networks firewall logs", "SSL inspection", "Ubiquiti UniFi", "Cisco Meraki", "DNS/DHCP", "VPN", "Certificates"] },
+  { cat: "Scripting & AI", items: ["PowerShell", "Bash", "GitHub Copilot", "Claude", "Grok", "Grok Bot", "OpenCode", "Ollama"] },
 ];
 
-const certs = ["Jamf Certified Tech", "Jamf Certified Admin", "CompTIA Network+"];
+const certs = ["CompTIA Network+", "Jamf Certified Admin", "Jamf Certified Tech"];
 ---
 
 <section id="stack" class="section">

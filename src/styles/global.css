@@ -333,59 +333,54 @@
 
 .btn-secondary:hover { background: var(--fx-surface); }
 
-.plate {
-  margin-top: var(--fx-space-8);
-  background: var(--fx-surface);
-  border: 1px solid var(--fx-border);
-  border-radius: var(--fx-radius-lg);
-  overflow: hidden;
-  box-shadow: var(--fx-shadow-card);
-}
-
+/* Hero facts: a ruled spec list in the same grammar as the Experience
+   ledger. No card; hairlines and a label column do the grouping. */
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 0;
+  margin: var(--fx-space-8) 0 0;
+  border-top: 1px solid var(--fx-border-strong);
 }
 
 .fact {
-  padding: var(--fx-space-5);
-  border-top: 1px solid var(--fx-border);
-  border-left: 1px solid var(--fx-border);
+  display: grid;
+  gap: var(--fx-space-1);
+  padding: var(--fx-space-4) 0;
+  border-bottom: 1px solid var(--fx-border);
 }
-
-.fact:nth-child(odd) { border-left: 0; }
-
-.fact:nth-child(-n + 2) { border-top: 0; }
 
 .fact dt {
   font-family: var(--fx-font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fx-text-muted);
 }
 
 .fact dd {
-  margin: var(--fx-space-2) 0 0;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--fx-text);
 }
 
-@media (min-width: 900px) {
-  .facts { grid-template-columns: 1fr 1fr 1fr; }
-  .fact { border-left: 1px solid var(--fx-border); }
-  .fact:nth-child(odd) { border-left: 1px solid var(--fx-border); }
-  .fact:nth-child(3n + 1) { border-left: 0; }
-  .fact:nth-child(-n + 2) { border-top: 1px solid var(--fx-border); }
-  .fact:nth-child(-n + 3) { border-top: 0; }
+@media (min-width: 720px) {
+  .fact {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: var(--fx-space-5);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 1000px) {
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--fx-space-8);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .plate {
+  .facts {
     animation: plate-in var(--fx-dur-slow) var(--fx-ease) both;
   }
 }

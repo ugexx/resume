@@ -112,7 +112,9 @@
   --fx-font-body: 'Inter', system-ui, sans-serif;
   --fx-font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --fx-text-xs: 12px; --fx-text-sm: 14px; --fx-text-md: 16px; --fx-text-lg: 20px;
-  --fx-text-xl: 28px; --fx-text-2xl: 40px; --fx-text-3xl: 64px;
+  --fx-text-xl: 28px;
+  --fx-measure: 60ch;
+  --fx-text-2xl: 40px; --fx-text-3xl: 64px;
   --fx-space-1: 4px; --fx-space-2: 8px; --fx-space-3: 12px; --fx-space-4: 16px;
   --fx-space-5: 24px; --fx-space-6: 32px; --fx-space-7: 48px; --fx-space-8: 64px; --fx-space-9: 96px;
   --fx-radius-sm: 6px; --fx-radius-md: 10px; --fx-radius-lg: 16px; --fx-radius-xl: 24px; --fx-radius-full: 999px;

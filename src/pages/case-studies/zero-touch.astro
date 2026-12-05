@@ -10,22 +10,22 @@ const metricLabel = "Provisioning time";
 <CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
   <section class="space-y-8">
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
         Setting up a Mac took IT 2 to 4 hours. Each one had to be imaged, given a local account, loaded with apps, and enrolled in policy by hand. When hiring picked up, we fell behind, and some new employees waited days for a working laptop.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
         I replaced imaging with single-touch enrollment through Apple Business Manager (ABM) and Jamf. ABM's Automated Device Enrollment ties each Mac to our Jamf Pro server at purchase, so it enrolls itself the first time it's turned on. From there, Jamf handles configuration, apps, compliance checks, and sign-in setup.
       </p>
     </div>
 
     <!-- Architecture Diagram -->
     <div class="diagram-wrap">
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-4">Architecture: Enrollment Flow</h2>
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-4">Architecture: Enrollment Flow</h2>
       <svg viewBox="0 0 840 360" class="diagram" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arrowZT" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -44,8 +44,8 @@ const metricLabel = "Provisioning time";
         <rect x="20" y="30" width="160" height="140" rx="6" fill="url(#boxGradZT)" stroke="var(--fx-border)" stroke-width="1" />
         <text x="100" y="65" text-anchor="middle" fill="var(--fx-primary-text)" font-size="14" font-weight="700">Apple Business</text>
         <text x="100" y="85" text-anchor="middle" fill="var(--fx-primary-text)" font-size="14" font-weight="700">Manager</text>
-        <text x="100" y="115" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Device purchase →</text>
-        <text x="100" y="132" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">auto-enrolled in MDM</text>
+        <text x="100" y="115" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Device purchase →</text>
+        <text x="100" y="132" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">auto-enrolled in MDM</text>
 
         <!-- Arrow 1→2 -->
         <line x1="180" y1="100" x2="245" y2="100" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowZT)" />
@@ -54,9 +54,9 @@ const metricLabel = "Provisioning time";
         <rect x="255" y="30" width="170" height="140" rx="6" fill="url(#boxGradZT)" stroke="var(--fx-border)" stroke-width="1" />
         <text x="340" y="55" text-anchor="middle" fill="var(--fx-primary-text)" font-size="14" font-weight="700">Jamf Pro</text>
         <text x="340" y="75" text-anchor="middle" fill="var(--fx-primary-text)" font-size="14" font-weight="700">Enrollment</text>
-        <text x="340" y="105" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Setup Manager →</text>
-        <text x="340" y="122" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Prestage enrollment →</text>
-        <text x="340" y="139" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Device assigned to user</text>
+        <text x="340" y="105" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Setup Manager →</text>
+        <text x="340" y="122" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Prestage enrollment →</text>
+        <text x="340" y="139" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Device assigned to user</text>
 
         <!-- Arrow 2→3 -->
         <line x1="425" y1="100" x2="490" y2="100" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowZT)" />
@@ -65,9 +65,9 @@ const metricLabel = "Provisioning time";
         <rect x="500" y="30" width="180" height="140" rx="6" fill="url(#boxGradZT)" stroke="var(--fx-border)" stroke-width="1" />
         <text x="590" y="55" text-anchor="middle" fill="var(--fx-primary-text)" font-size="14" font-weight="700">Configuration</text>
         <text x="590" y="75" text-anchor="middle" fill="var(--fx-primary-text)" font-size="14" font-weight="700">Profiles</text>
-        <text x="590" y="105" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Wi-Fi · VPN · Certificates</text>
-        <text x="590" y="122" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Security policies →</text>
-        <text x="590" y="139" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">App deployments</text>
+        <text x="590" y="105" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Wi-Fi · VPN · Certificates</text>
+        <text x="590" y="122" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Security policies →</text>
+        <text x="590" y="139" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">App deployments</text>
 
         <!-- Arrow 3→4 -->
         <line x1="680" y1="100" x2="745" y2="100" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowZT)" />
@@ -78,18 +78,18 @@ const metricLabel = "Provisioning time";
         <text x="420" y="270" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Total time: &lt; 20 minutes · Single IT touch · Secure Enclave-backed auth</text>
 
         <!-- Time indicators -->
-        <text x="100" y="185" text-anchor="middle" fill="var(--fx-text-muted)" font-size="10">Step 1 of 4</text>
-        <text x="340" y="185" text-anchor="middle" fill="var(--fx-text-muted)" font-size="10">Step 2 of 4</text>
-        <text x="590" y="185" text-anchor="middle" fill="var(--fx-text-muted)" font-size="10">Step 3 of 4</text>
+        <text x="100" y="185" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Step 1 of 4</text>
+        <text x="340" y="185" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Step 2 of 4</text>
+        <text x="590" y="185" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Step 3 of 4</text>
       </svg>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75] mb-4">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75] mb-4">
         The setup has five parts:
       </p>
-      <ul class="space-y-3 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
+      <ul class="space-y-3 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
         <li><strong class="text-text">ABM Integration:</strong> Every Mac we buy through business channels shows up in ABM already assigned to Jamf Pro. Nobody enrolls it by hand.</li>
         <li><strong class="text-text">Prestage Enrollment:</strong> Enrollment profiles skip the setup screens we don't need, turn on FileVault, and require Platform SSO.</li>
         <li><strong class="text-text">Setup Manager:</strong> Walks the new hire through the last few steps: region, account, and a "Welcome to Patagonia" screen.</li>
@@ -99,8 +99,8 @@ const metricLabel = "Provisioning time";
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
-      <ul class="space-y-2 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
+      <ul class="space-y-2 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
         <li>Provisioning dropped from <strong class="text-text">2–4 hours to under 20 minutes</strong> per device.</li>
         <li>New hires have a working Mac on <strong class="text-text">day one</strong>.</li>
         <li>Every Mac is <strong class="text-text">encrypted and locked down</strong> before anyone signs in.</li>
@@ -108,8 +108,8 @@ const metricLabel = "Provisioning time";
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
         People were used to IT handing them a finished laptop, so we wrote a one-page "Getting Started" guide and put it in every box. The other thing we learned: enrollment only works if the Mac can reach Jamf Cloud during setup. We added an offline enrollment fallback and gave procurement the exact network requirements to send new hires before their first day.
       </p>
     </div>

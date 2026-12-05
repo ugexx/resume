@@ -2,33 +2,33 @@
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 
 const title = "Live Streaming Infrastructure";
-const description = "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams, watched by thousands of employees.";
-const metric = "Thousands";
-const metricLabel = "Employees reached";
+const description = "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams, for hybrid town halls.";
+const metric = "Hybrid";
+const metricLabel = "Town halls";
 ---
 
 <CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
   <section class="space-y-8">
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
         Quarterly town halls were one webcam pointed at a stage, with bad audio and no way to switch shots. For employees outside headquarters, it was hard to watch. Leadership wanted remote employees to feel like they were in the room.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
         I built it in software. OBS switches and composites the shots, ProPresenter handles graphics and name cards, and Microsoft Teams delivers it, since everyone already had Teams. Skipping hardware encoders meant we could add a camera or a new graphic without buying anything.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75] mb-4">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75] mb-4">
         The setup:
       </p>
-      <ul class="space-y-3 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
+      <ul class="space-y-3 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
         <li><strong class="text-text">Multi-camera capture:</strong> Three PTZ cameras over NDI into OBS: a wide shot, a close-up, and the audience.</li>
         <li><strong class="text-text">OBS Studio:</strong> Scene composition, transitions, and NDI-to-virtual-camera output. Custom scenes for speaker, slides, Q&A, and hybrid layouts.</li>
         <li><strong class="text-text">ProPresenter:</strong> Name cards, brand graphics, and countdown timers, sent into OBS over NDI as a transparent overlay.</li>
@@ -38,9 +38,9 @@ const metricLabel = "Employees reached";
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
-      <ul class="space-y-2 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
-        <li>Town halls now reach <strong class="text-text">thousands of employees</strong> around the world.</li>
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
+      <ul class="space-y-2 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
+        <li>Town halls now reach <strong class="text-text">remote employees</strong> as well as the room.</li>
         <li>Remote employees told us they felt <strong class="text-text">more connected</strong> to leadership.</li>
         <li>It became the <strong class="text-text">standard setup for company-wide events</strong>: product launches, all-hands, and fireside chats too.</li>
         <li><strong class="text-text">No failed live events</strong>, thanks to redundant audio and a backup streaming machine.</li>
@@ -48,8 +48,8 @@ const metricLabel = "Employees reached";
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
         Live production isn't like IT work. You can't open a ticket and fix it tomorrow. We run a full dress rehearsal 48 hours before every event, use two audio interfaces, and keep a second streaming laptop set up the same way. What surprised me was that the stream quality showed up in the employee engagement survey scores.
       </p>
     </div>

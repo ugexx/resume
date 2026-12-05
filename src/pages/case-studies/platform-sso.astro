@@ -10,22 +10,22 @@ const metricLabel = "Authentication";
 <CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
   <section class="space-y-8">
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
-        Our Macs used passwords synced through Jamf Connect. Password resets were our #1 ticket type. People forgot passwords, got locked out, picked weak ones, and sometimes shared them. Setting up passwords also slowed down onboarding.
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+        Our Macs used passwords synced through Jamf Connect. People forgot passwords, got locked out, picked weak ones, and sometimes shared them. Setting up passwords also slowed down onboarding.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
-        We moved to Platform SSO with Jamf Connect and Entra ID. People sign in with Touch ID, and the Secure Enclave handles the token exchange with Entra ID, so no password is stored on the Mac or sent over the network. Because the key never leaves the hardware, a phishing page has nothing to steal. It also ended most password resets.
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+        We moved to Platform SSO with Jamf Connect and Entra ID. People sign in with Touch ID, and the Secure Enclave handles the token exchange with Entra ID, so no password is stored on the Mac or sent over the network. Because the key never leaves the hardware, a phishing page has nothing to steal.
       </p>
     </div>
 
     <!-- Architecture Diagram -->
     <div class="diagram-wrap">
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-4">Architecture: Platform SSO Flow</h2>
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-4">Architecture: Platform SSO Flow</h2>
       <svg viewBox="0 0 840 420" class="diagram" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arrowSSO" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -46,12 +46,12 @@ const metricLabel = "Authentication";
         <!-- Touch ID box -->
         <rect x="55" y="85" width="180" height="55" rx="4" fill="var(--fx-bg)" stroke="var(--fx-border-strong)" stroke-width="1" />
         <text x="145" y="108" text-anchor="middle" fill="var(--fx-primary-text)" font-size="12" font-weight="600">Touch ID</text>
-        <text x="145" y="127" text-anchor="middle" fill="var(--fx-text-muted)" font-size="10">User biometric auth</text>
+        <text x="145" y="127" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">User biometric auth</text>
 
         <!-- Secure Enclave box -->
         <rect x="55" y="150" width="180" height="60" rx="4" fill="var(--fx-sunken)" stroke="var(--fx-primary-text)" stroke-width="1" />
         <text x="145" y="174" text-anchor="middle" fill="var(--fx-primary-text)" font-size="13" font-weight="700">Secure Enclave</text>
-        <text x="145" y="194" text-anchor="middle" fill="var(--fx-primary-text)" font-size="10">Token storage & exchange</text>
+        <text x="145" y="194" text-anchor="middle" fill="var(--fx-primary-text)" font-size="12">Token storage & exchange</text>
 
         <!-- Arrow: macOS → Jamf Connect -->
         <line x1="260" y1="130" x2="335" y2="130" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowSSO)" />
@@ -59,10 +59,10 @@ const metricLabel = "Authentication";
         <!-- Jamf Connect -->
         <rect x="345" y="30" width="180" height="200" rx="8" fill="url(#boxGradSSO)" stroke="var(--fx-border)" stroke-width="1" />
         <text x="435" y="65" text-anchor="middle" fill="var(--fx-text)" font-size="16" font-weight="700">Jamf Connect</text>
-        <text x="435" y="110" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Local account</text>
-        <text x="435" y="128" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">creation & sync</text>
-        <text x="435" y="155" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Password-less</text>
-        <text x="435" y="173" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">enforcement</text>
+        <text x="435" y="110" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Local account</text>
+        <text x="435" y="128" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">creation & sync</text>
+        <text x="435" y="155" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Password-less</text>
+        <text x="435" y="173" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">enforcement</text>
 
         <!-- Arrow: Jamf Connect → Entra ID -->
         <line x1="525" y1="130" x2="600" y2="130" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowSSO)" />
@@ -70,10 +70,10 @@ const metricLabel = "Authentication";
         <!-- Entra ID -->
         <rect x="610" y="30" width="200" height="200" rx="8" fill="url(#boxGradSSO)" stroke="var(--fx-border)" stroke-width="1" />
         <text x="710" y="65" text-anchor="middle" fill="var(--fx-text)" font-size="16" font-weight="700">Entra ID</text>
-        <text x="710" y="100" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Identity provider</text>
-        <text x="710" y="118" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Token validation</text>
-        <text x="710" y="145" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">Conditional Access</text>
-        <text x="710" y="163" text-anchor="middle" fill="var(--fx-text-muted)" font-size="11">MFA policies</text>
+        <text x="710" y="100" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Identity provider</text>
+        <text x="710" y="118" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Token validation</text>
+        <text x="710" y="145" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Conditional Access</text>
+        <text x="710" y="163" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">MFA policies</text>
 
         <!-- Platform SSO result at bottom -->
         <rect x="30" y="270" width="780" height="75" rx="6" fill="url(#boxGradSSO)" stroke="var(--fx-primary-text)" stroke-width="1.5" />
@@ -87,30 +87,28 @@ const metricLabel = "Authentication";
         <line x1="710" y1="230" x2="710" y2="270" stroke="var(--fx-primary-text)" stroke-width="1" stroke-dasharray="4,3" />
 
         <!-- Security labels -->
-        <text x="145" y="370" text-anchor="middle" fill="var(--fx-text-muted)" font-size="9">Hardware-backed</text>
-        <text x="435" y="370" text-anchor="middle" fill="var(--fx-text-muted)" font-size="9">Least-privilege</text>
-        <text x="710" y="370" text-anchor="middle" fill="var(--fx-text-muted)" font-size="9">Cloud-native</text>
+        <text x="145" y="370" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Hardware-backed</text>
+        <text x="435" y="370" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Least-privilege</text>
+        <text x="710" y="370" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">Cloud-native</text>
       </svg>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75] mb-4">
-        We rolled it out in four phases:
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75] mb-4">
+        We rolled it out in stages:
       </p>
-      <ul class="space-y-3 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
-        <li><strong class="text-text">Phase 1, Jamf Connect:</strong> Put Jamf Connect on every Mac, with Entra ID as the identity provider and local accounts synced to cloud credentials.</li>
-        <li><strong class="text-text">Phase 2, Platform SSO config:</strong> Built the Platform SSO payloads in Jamf Pro for Macs on Ventura or later, and registered the SSO extension with Entra ID.</li>
-        <li><strong class="text-text">Phase 3, pilot:</strong> 50 people, IT plus early adopters. We watched sign-in success rates, tickets, and what people told us.</li>
-        <li><strong class="text-text">Phase 4, everyone:</strong> The rest of the fleet over four weeks, 500+ Macs in total, with Slack announcements, docs, and office hours.</li>
+      <ul class="space-y-3 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
+        <li><strong class="text-text">Jamf Connect first:</strong> Put Jamf Connect on every Mac, with Entra ID as the identity provider and local accounts synced to cloud credentials.</li>
+        <li><strong class="text-text">Platform SSO config:</strong> Built the Platform SSO payloads in Jamf Pro for Macs on Ventura or later, and registered the SSO extension with Entra ID.</li>
+                <li><strong class="text-text">Fleet rollout:</strong> 500+ Macs moved to Platform SSO.</li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
-      <ul class="space-y-2 list-disc list-inside text-[16px] text-text-dim leading-[1.7] pl-4">
-        <li>Password resets are <strong class="text-text">no longer the #1 ticket type</strong>.</li>
-        <li><strong class="text-text">Zero credentials</strong> stored on-device outside the Secure Enclave.</li>
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
+      <ul class="space-y-2 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
+                <li><strong class="text-text">Zero credentials</strong> stored on-device outside the Secure Enclave.</li>
         <li>People sign in with <strong class="text-text">Touch ID</strong> instead of typing a password.</li>
         <li><strong class="text-text">Phishing-resistant</strong> sign-in: the token is bound to the hardware and can't be stolen remotely.</li>
         <li><strong class="text-text">Just-in-time admin rights</strong> through Jamf Connect privilege elevation.</li>
@@ -118,9 +116,9 @@ const metricLabel = "Authentication";
     </div>
 
     <div>
-      <h2 class="text-[13px] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
-      <p class="text-[16px] text-text-dim leading-[1.75]">
-        People needed docs and some hand-holding to trust a login with no password. Platform SSO needs macOS Ventura or later, so we had to push OS upgrades first. A few older apps that expected a password needed workarounds. Once it was live, the drop in password tickets showed up right away.
+      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
+      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+        People needed docs and some hand-holding to trust a login with no password. Platform SSO needs macOS Ventura or later, so we had to push OS upgrades first. A few older apps that expected a password needed workarounds.
       </p>
     </div>
 

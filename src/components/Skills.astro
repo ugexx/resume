@@ -5,40 +5,25 @@ interface Skill {
 }
 
 const skills: Skill[] = [
-  { cat: "Identity & access management", items: ["Entra ID", "Conditional Access", "MFA", "Platform SSO", "Jamf Connect", "Active Directory", "Secure Enclave", "Bitwarden"] },
+  { cat: "Identity & access", items: ["Entra ID", "Conditional Access", "MFA", "Platform SSO", "Jamf Connect", "Active Directory", "Secure Enclave", "Bitwarden"] },
   { cat: "Endpoint security", items: ["Jamf Pro", "Intune", "SCCM", "FileVault", "Compliance baselines", "Patch management", "Apple Business Manager", "macOS", "iOS", "Windows"] },
-  { cat: "Network", items: ["Palo Alto Networks firewall logs", "SSL inspection", "Ubiquiti UniFi", "Cisco Meraki", "DNS/DHCP", "VPN", "Certificates"] },
+  { cat: "Network & security ops", items: ["Palo Alto Networks firewall log review", "SSL inspection", "Ubiquiti UniFi", "Cisco Meraki", "DNS/DHCP", "VPN", "Certificates"] },
   { cat: "Scripting & AI", items: ["PowerShell", "Bash", "GitHub Copilot", "Claude", "Grok", "Grok Bot", "OpenCode", "Ollama"] },
+  { cat: "Certifications", items: ["CompTIA Network+", "Jamf Certified Admin", "Jamf Certified Tech"] },
 ];
-
-const certs = ["CompTIA Network+", "Jamf Certified Admin", "Jamf Certified Tech"];
 ---
 
 <section id="stack" class="section">
   <div class="container-x">
     <h2>Stack</h2>
 
-    <div class="sheet">
-      <div class="skill-grid">
-        {skills.map((s) => (
-          <div>
-            <h3 class="skill-cat">{s.cat}</h3>
-            <p class="skill-items">{s.items.join(", ")}</p>
-          </div>
-        ))}
-      </div>
-
-      <div>
-        <h3 class="skill-cat">Certifications</h3>
-        <ul class="certs">
-          {certs.map((c) => (
-            <li>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m3.5 8.5 3 3 6-7" /></svg>
-              {c}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <dl class="stack-list">
+      {skills.map((s) => (
+        <div class="stack-row">
+          <dt class="skill-cat">{s.cat}</dt>
+          <dd class="skill-items">{s.items.join(", ")}</dd>
+        </div>
+      ))}
+    </dl>
   </div>
 </section>

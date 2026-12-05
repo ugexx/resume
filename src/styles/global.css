@@ -56,7 +56,6 @@
     font-size: var(--fx-text-md);
     font-weight: 400;
     line-height: 1.6;
-    font-variant-numeric: tabular-nums;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -818,3 +817,6 @@
 /* Case study prose keeps the same reading measure as the home page. */
 .case-body p,
 .case-body ul { max-width: var(--fx-measure); }
+
+/* Tabular figures only where numbers line up; on body text they widen hyphens. */
+.ledger-date { font-variant-numeric: tabular-nums; }

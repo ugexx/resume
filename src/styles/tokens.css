@@ -219,3 +219,41 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { :root { --fx-dur-fast: 0ms; --fx-dur: 0ms; --fx-dur-slow: 0ms; } }
+
+/* ---- Direction preview B: Harbor Chart (Ventura harbor chart and tide book) ---- */
+@font-face { font-family: "Source Serif 4"; font-weight: 200 900; font-display: swap; src: url("/fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 100 900; font-display: swap; src: url("/fonts/public-sans-latin-wght-normal.woff2") format("woff2"); }
+:root {
+  --fx-font-display: 'Source Serif 4', Georgia, serif;
+  --fx-font-display-settings: 'opsz' 60;
+  --fx-heading-weight: 600;
+  --fx-font-body: 'Public Sans', system-ui, sans-serif;
+  --fx-font-mono: 'Public Sans', system-ui, sans-serif;
+  --fx-measure: 64ch;
+}
+:root, [data-theme="dark"] {
+  --fx-bg: #0C2233; --fx-surface: #112A3E; --fx-sunken: #081925; --fx-raised: #143249;
+  --fx-border: #24455C; --fx-border-strong: #6A8698;
+  --fx-text: #EAF0F2; --fx-text-muted: #A9BCC7;
+  --fx-primary: #F08DBB; --fx-primary-text: #F4A3C8; --fx-on-primary: #0C2233; --fx-primary-hover: #F5A9CB;
+  --fx-focus: #F08DBB; --fx-glow: none;
+  --fx-contour: #17364C; --fx-shoal: #10304A;
+}
+[data-theme="light"] {
+  --fx-bg: #F3F1E7; --fx-surface: #FAF9F2; --fx-sunken: #DDEAEE; --fx-raised: #FAF9F2;
+  --fx-border: #C5D2D6; --fx-border-strong: #5A7484;
+  --fx-text: #0F2738; --fx-text-muted: #3D5667;
+  --fx-primary: #A3245F; --fx-primary-text: #8E1F53; --fx-on-primary: #FFFFFF; --fx-primary-hover: #8A1E50;
+  --fx-focus: #8E1F53; --fx-glow: none;
+  --fx-contour: #C9DCE3; --fx-shoal: #DDEAEE;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fx-bg: #F3F1E7; --fx-surface: #FAF9F2; --fx-sunken: #DDEAEE; --fx-raised: #FAF9F2;
+    --fx-border: #C5D2D6; --fx-border-strong: #5A7484;
+    --fx-text: #0F2738; --fx-text-muted: #3D5667;
+    --fx-primary: #A3245F; --fx-primary-text: #8E1F53; --fx-on-primary: #FFFFFF; --fx-primary-hover: #8A1E50;
+    --fx-focus: #8E1F53; --fx-glow: none;
+    --fx-contour: #C9DCE3; --fx-shoal: #DDEAEE;
+  }
+}

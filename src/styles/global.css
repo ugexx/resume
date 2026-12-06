@@ -780,3 +780,43 @@
 
 /* Tabular figures only where numbers line up; on body text they widen hyphens. */
 .ledger-date { font-variant-numeric: tabular-nums; }
+
+/* Direction preview B: Harbor Chart. Depth contours, neat-line rules, tide-table rows. */
+h1, h2, h3, h4 { font-stretch: normal; letter-spacing: -0.015em; line-height: 1.08; }
+.statement, .metric-value { font-stretch: normal; font-weight: 500; letter-spacing: -0.01em; }
+.statement { font-style: normal; }
+.nav-link, .mobile-nav a, .fact dt, .skill-cat, .ledger-date, .tags, .metric-label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+}
+.tags { text-transform: none; letter-spacing: 0.01em; font-weight: 500; }
+.ledger-date, .fact dt { font-variant-numeric: tabular-nums; }
+
+/* Sounding contours behind the hero: soft concentric depth lines off the right edge. */
+.hero {
+  background:
+    repeating-radial-gradient(ellipse 120% 90% at 100% 0%, transparent 0 34px, var(--fx-contour) 34px 35px),
+    var(--fx-bg);
+  border-bottom: 3px double var(--fx-border-strong);
+}
+.hero h1 { font-weight: 600; font-size: clamp(2.4rem, 6vw, 4.5rem); font-variation-settings: 'opsz' 60; }
+.hero h1 span + span { font-weight: 400; font-style: normal; color: var(--fx-text-muted); }
+.lede { font-size: 19px; }
+.btn { border-radius: 2px; font-family: var(--fx-font-body); font-weight: 600; }
+
+/* Facts read like a tide table: shaded alternate rows, label column. */
+.facts { border-top: 3px double var(--fx-border-strong); background: var(--fx-bg); }
+.fact { padding-inline: var(--fx-space-3); }
+.fact:nth-child(4n+1), .fact:nth-child(4n+2) { background: var(--fx-shoal); }
+@media (max-width: 999px) {
+  .fact:nth-child(4n+1), .fact:nth-child(4n+2) { background: none; }
+  .fact:nth-child(odd) { background: var(--fx-shoal); }
+}
+
+/* Neat line: a chart's double border between sections. */
+.section { border-top: 3px double var(--fx-border-strong); }
+.section h2 { font-weight: 600; }
+.work-row, .ledger > li, .stack-row { border-top-style: dotted; }
+.work-title { font-weight: 600; }
+.arrow { color: var(--fx-primary-text); }
+.contact { background: var(--fx-shoal); }
+.case-body .diagram-wrap { border-radius: 2px; }

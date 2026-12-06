@@ -219,3 +219,45 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { :root { --fx-dur-fast: 0ms; --fx-dur: 0ms; --fx-dur-slow: 0ms; } }
+
+/* ---- Direction preview C: Field Book (all-weather yellow notebook) ---- */
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 200 900; font-display: swap; src: url("/fonts/literata-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: italic; font-weight: 200 900; font-display: swap; src: url("/fonts/literata-latin-opsz-italic.woff2") format("woff2"); }
+:root {
+  --fx-font-display: 'Schibsted Grotesk', system-ui, sans-serif;
+  --fx-font-display-settings: normal;
+  --fx-heading-weight: 800;
+  --fx-font-body: 'Literata', Georgia, serif;
+  --fx-font-mono: 'Schibsted Grotesk', system-ui, sans-serif;
+  --fx-cover: #F2CF3B;
+  --fx-on-cover: #1A1813;
+  --fx-on-cover-muted: #3E3820;
+  --fx-highlight: #F6DD6A;
+}
+:root, [data-theme="dark"] {
+  --fx-bg: #171613; --fx-surface: #1F1D19; --fx-sunken: #11100E; --fx-raised: #24221D;
+  --fx-border: #36332B; --fx-border-strong: #7A7360;
+  --fx-text: #F1ECDC; --fx-text-muted: #BDB59E;
+  --fx-primary: #F2CF3B; --fx-primary-text: #F2CF3B; --fx-on-primary: #171613; --fx-primary-hover: #F5DA66;
+  --fx-focus: #F2CF3B; --fx-glow: none;
+  --fx-rule: #24231E; --fx-margin: #8C3F37; --fx-highlight: #5A4D16;
+}
+[data-theme="light"] {
+  --fx-bg: #FBF5DC; --fx-surface: #FFFAE6; --fx-sunken: #F3E9BE; --fx-raised: #FFFAE6;
+  --fx-border: #DFD39F; --fx-border-strong: #776A3C;
+  --fx-text: #1C1A14; --fx-text-muted: #4B4533;
+  --fx-primary: #1C1A14; --fx-primary-text: #1E4B96; --fx-on-primary: #F2CF3B; --fx-primary-hover: #34301F;
+  --fx-focus: #1E4B96; --fx-glow: none;
+  --fx-rule: #DCE4EA; --fx-margin: #E3998F; --fx-highlight: #F6DD6A;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fx-bg: #FBF5DC; --fx-surface: #FFFAE6; --fx-sunken: #F3E9BE; --fx-raised: #FFFAE6;
+    --fx-border: #DFD39F; --fx-border-strong: #776A3C;
+    --fx-text: #1C1A14; --fx-text-muted: #4B4533;
+    --fx-primary: #1C1A14; --fx-primary-text: #1E4B96; --fx-on-primary: #F2CF3B; --fx-primary-hover: #34301F;
+    --fx-focus: #1E4B96; --fx-glow: none;
+    --fx-rule: #DCE4EA; --fx-margin: #E3998F; --fx-highlight: #F6DD6A;
+  }
+}

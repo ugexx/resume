@@ -780,3 +780,59 @@
 
 /* Tabular figures only where numbers line up; on body text they widen hyphens. */
 .ledger-date { font-variant-numeric: tabular-nums; }
+
+/* Direction preview C: Field Book. Yellow cover, ruled pages, a red margin line. */
+h1, h2, h3, h4 { font-stretch: normal; letter-spacing: -0.03em; line-height: 1.02; }
+.statement, .metric-value { font-stretch: normal; font-weight: 800; letter-spacing: -0.025em; }
+.nav-link, .mobile-nav a, .fact dt, .skill-cat, .ledger-date, .tags, .metric-label {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.05em;
+}
+.tags { text-transform: none; letter-spacing: 0; font-weight: 500; }
+body { line-height: 1.6; }
+
+/* Ruled paper on every page, with a margin line at desktop widths. */
+main {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(1.6rem - 1px), var(--fx-rule) calc(1.6rem - 1px) 1.6rem);
+}
+@media (min-width: 1000px) {
+  main { position: relative; }
+  main::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: max(1.5rem, calc(50% - 560px - 1.5rem));
+    width: 2px;
+    background: var(--fx-margin);
+    pointer-events: none;
+  }
+}
+
+/* The hero is the notebook cover: drenched yellow in both themes. */
+.hero { background: var(--fx-cover); color: var(--fx-on-cover); border-bottom: 2px solid var(--fx-on-cover); }
+.hero h1 { font-size: clamp(2.5rem, 6.8vw, 5.25rem); }
+.hero h1 span + span { color: var(--fx-on-cover-muted); font-weight: 700; }
+.hero .lede { color: var(--fx-on-cover-muted); }
+.hero .btn-primary { background: var(--fx-on-cover); color: var(--fx-cover); }
+.hero .btn-primary:hover { background: var(--fx-on-cover-muted); }
+.hero .btn-secondary { color: var(--fx-on-cover); border-color: var(--fx-on-cover); border-width: 2px; }
+.hero .btn-secondary:hover { background: var(--fx-highlight); }
+.hero .facts { border-top: 2px solid var(--fx-on-cover); }
+.hero .fact { border-bottom-color: var(--fx-on-cover-muted); }
+.hero .fact dt, .hero .fact dd { color: var(--fx-on-cover); }
+.btn { border-radius: 4px; font-family: var(--fx-font-display); font-weight: 700; }
+
+/* Section titles get a highlighter swipe, like notes marked up later. */
+.section { border-top: 0; }
+.section > .container-x > h2 {
+  display: inline;
+  background: linear-gradient(transparent 55%, var(--fx-highlight) 55%, var(--fx-highlight) 92%, transparent 92%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.section > .container-x > h2 + * { margin-top: var(--fx-space-6); }
+.contact { background: var(--fx-surface); }
+.work-row, .ledger > li, .stack-row { border-top-color: var(--fx-border-strong); }
+.arrow { color: var(--fx-primary-text); }
+.work-row:hover .work-title { color: var(--fx-primary-text); }
+.ledger > li:first-child .ledger-date { color: var(--fx-primary-text); }
+.hero { position: relative; z-index: 1; }

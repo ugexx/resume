@@ -219,3 +219,46 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { :root { --fx-dur-fast: 0ms; --fx-dur: 0ms; --fx-dur-slow: 0ms; } }
+
+/* ---- Direction preview A: Coast Highway (California route signs) ---- */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("/fonts/barlow-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+:root {
+  --fx-font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --fx-font-display-settings: normal;
+  --fx-heading-weight: 700;
+  --fx-font-body: 'Barlow', system-ui, sans-serif;
+  --fx-font-mono: 'Barlow Condensed', system-ui, sans-serif;
+  --fx-sign: #006B3F;
+  --fx-on-sign: #FFFFFF;
+  --fx-on-sign-muted: #DCEDE3;
+  --fx-on-sign-rule: #5FA582;
+  --fx-lane: #F2B705;
+}
+:root, [data-theme="dark"] {
+  --fx-bg: #101512; --fx-surface: #172019; --fx-sunken: #0A0E0B; --fx-raised: #1C261F;
+  --fx-border: #29342C; --fx-border-strong: #66756B;
+  --fx-text: #EEF2EC; --fx-text-muted: #ABB6AE;
+  --fx-primary: #0B7A49; --fx-primary-text: #6BD3A0; --fx-on-primary: #FFFFFF; --fx-primary-hover: #0D8C54;
+  --fx-focus: #F2B705; --fx-glow: none;
+}
+[data-theme="light"] {
+  --fx-bg: #EDEFEA; --fx-surface: #F7F8F4; --fx-sunken: #E2E5DE; --fx-raised: #F7F8F4;
+  --fx-border: #CBD2C8; --fx-border-strong: #6B776D;
+  --fx-text: #14201A; --fx-text-muted: #45524A;
+  --fx-primary: #006B3F; --fx-primary-text: #005A35; --fx-on-primary: #FFFFFF; --fx-primary-hover: #00573A;
+  --fx-focus: #005A35; --fx-glow: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fx-bg: #EDEFEA; --fx-surface: #F7F8F4; --fx-sunken: #E2E5DE; --fx-raised: #F7F8F4;
+    --fx-border: #CBD2C8; --fx-border-strong: #6B776D;
+    --fx-text: #14201A; --fx-text-muted: #45524A;
+    --fx-primary: #006B3F; --fx-primary-text: #005A35; --fx-on-primary: #FFFFFF; --fx-primary-hover: #00573A;
+    --fx-focus: #005A35; --fx-glow: none;
+  }
+}

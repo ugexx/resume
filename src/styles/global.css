@@ -780,3 +780,52 @@
 
 /* Tabular figures only where numbers line up; on body text they widen hyphens. */
 .ledger-date { font-variant-numeric: tabular-nums; }
+
+/* Direction preview A: Coast Highway. Route-sign plates, lane-stripe dividers. */
+h1, h2, h3, h4 { letter-spacing: 0; line-height: 1; font-stretch: normal; }
+.statement, .metric-value { font-stretch: normal; font-weight: 700; letter-spacing: 0; }
+.nav-link, .mobile-nav a, .fact dt, .skill-cat, .ledger-date, .tags, .metric-label { font-size: 15px; letter-spacing: 0.04em; }
+.nav-link[aria-current="true"] { box-shadow: inset 0 -4px 0 var(--fx-lane); color: var(--fx-text); }
+.site-header { border-bottom: 4px solid var(--fx-sign); }
+
+/* The hero is a guide sign: green field, white border inset from the edge. */
+.hero { background: var(--fx-sign); color: var(--fx-on-sign); padding-block: clamp(1.5rem, 4vw, 3rem); }
+.hero > .container-x {
+  border: 3px solid var(--fx-on-sign);
+  border-radius: 22px;
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+@media (min-width: 768px) { .hero > .container-x { max-width: calc(1120px - 2rem); } }
+.hero h1 { font-size: clamp(2.75rem, 7.4vw, 5.75rem); line-height: 0.95; }
+.hero h1 span + span { margin-top: 0.15em; color: var(--fx-on-sign-muted); }
+.hero .lede { color: var(--fx-on-sign-muted); }
+.hero .btn-primary { background: var(--fx-on-sign); color: var(--fx-sign); }
+.hero .btn-primary:hover { background: var(--fx-on-sign-muted); }
+.hero .btn-secondary { color: var(--fx-on-sign); border-color: var(--fx-on-sign); }
+.hero .btn-secondary:hover { background: var(--fx-primary-hover); }
+.hero .facts { border-top-color: var(--fx-on-sign); }
+.hero .fact { border-bottom-color: var(--fx-on-sign-rule); }
+.hero .fact dt { color: var(--fx-on-sign-muted); }
+.hero .fact dd { color: var(--fx-on-sign); }
+.btn { border-radius: 8px; font-weight: 700; font-size: 15px; }
+
+/* Each section opens on a lane stripe and a small sign plate. */
+.section {
+  border-top: 0;
+  background-image: repeating-linear-gradient(90deg, var(--fx-lane) 0 48px, transparent 48px 84px);
+  background-size: 100% 5px;
+  background-repeat: no-repeat;
+}
+.section > .container-x > h2 {
+  display: inline-block;
+  background: var(--fx-sign);
+  color: var(--fx-on-sign);
+  padding: 0.3em 0.55em 0.25em;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 3px var(--fx-sign), inset 0 0 0 5px var(--fx-on-sign);
+}
+.contact h2 { max-width: none; }
+.work-row:hover .work-title, .work-row:hover .arrow { color: var(--fx-primary-text); }
+.arrow { color: var(--fx-primary-text); }
+.ledger > li:first-child .ledger-date { color: var(--fx-primary-text); }
+@media (max-width: 767px) { .hero > .container-x { width: auto; margin-inline: 12px; padding-inline: 18px; } }

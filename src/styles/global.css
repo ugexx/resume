@@ -267,6 +267,8 @@
 @media (min-width: 900px) {
   .desk-nav { display: flex; }
   .menu-btn { display: none; }
+  /* An open mobile menu must not linger after widening: its toggle is hidden here. */
+  .mobile-nav { display: none; }
 }
 
 .hero {

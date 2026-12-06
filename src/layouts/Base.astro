@@ -4,8 +4,9 @@ export interface Props {
   title: string;
   description: string;
   image?: string;
+  noindex?: boolean;
 }
-const { title, description, image } = Astro.props;
+const { title, description, image, noindex = false } = Astro.props;
 const siteUrl = "https://coltonfouch.com";
 ---
 <!doctype html>
@@ -33,7 +34,7 @@ const siteUrl = "https://coltonfouch.com";
     {image && <meta name="twitter:image" content={new URL(image, siteUrl).href} />}
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="canonical" href={Astro.url.href} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={Astro.url.href} />}
   </head>
   <body>
     <slot />

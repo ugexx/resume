@@ -784,7 +784,7 @@
 /* ---- Layout preview: Sidebar profile ----
    Desktop: intro and About stay in a left column; facts and work scroll on the right. */
 /* About sits inside the intro, right under the name and tagline. */
-.hero #about { border-top: 0; padding: var(--fx-space-6) 0 0; }
+.hero #about { border-top: 0; padding: var(--fx-space-5) 0 0; }
 .hero #about > .container-x { padding-inline: 0; }
 .hero .statement { margin: 0 0 var(--fx-space-4); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.25; max-width: none; }
 .hero .about-copy { gap: var(--fx-space-3); }
@@ -815,6 +815,7 @@
   }
   .profile .container-x { padding-inline: var(--fx-space-7) var(--fx-space-6); }
   .profile .hero { padding-block: var(--fx-space-7) var(--fx-space-6); }
+  .profile .hero #about { padding: var(--fx-space-4) 0 0; }
   .hero h1 { font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.05; }
   .hero h1 span + span { margin-top: var(--fx-space-3); font-size: 0.62em; line-height: 1.15; color: var(--fx-text-muted); }
   .hero .lede { font-size: var(--fx-text-md); margin-top: var(--fx-space-5); }

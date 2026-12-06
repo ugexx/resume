@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
+import Facts from "../components/Facts.astro";
 import CaseStudies from "../components/CaseStudies.astro";
 import CareerNarrative from "../components/CareerNarrative.astro";
 import Experience from "../components/Experience.astro";
@@ -17,9 +18,12 @@ const description =
 <Base title={title} description={description}>
   <Nav />
   <main id="content">
-    <Hero />
+    <div class="profile">
+      <Hero />
+      <CareerNarrative />
+    </div>
+    <Facts />
     <CaseStudies />
-    <CareerNarrative />
     <Experience />
     <Skills />
     <Contact />

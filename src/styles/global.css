@@ -780,3 +780,42 @@
 
 /* Tabular figures only where numbers line up; on body text they widen hyphens. */
 .ledger-date { font-variant-numeric: tabular-nums; }
+
+/* ---- Layout preview: Sidebar profile ----
+   Desktop: who Colton is stays pinned on the left; the work scrolls on the right. */
+@media (min-width: 1100px) {
+  .site-header .container-x { max-width: 1440px; }
+  .desk-nav { margin-left: auto; }
+  .tools { margin-left: var(--fx-space-5); }
+  main#content {
+    display: grid;
+    grid-template-columns: minmax(360px, 34%) minmax(0, 1fr);
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  main#content > * { grid-column: 2; min-width: 0; }
+  main#content > .hero {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    align-self: start;
+    position: sticky;
+    top: 73px;
+    max-height: calc(100vh - 73px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-block: var(--fx-space-7);
+    border-right: 1px solid var(--fx-border);
+  }
+  .hero .container-x { padding-inline: var(--fx-space-7) var(--fx-space-6); }
+  .hero h1 { font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.05; }
+  .hero h1 span + span { margin-top: var(--fx-space-3); font-size: 0.62em; line-height: 1.15; color: var(--fx-text-muted); }
+  .hero .lede { font-size: var(--fx-text-md); margin-top: var(--fx-space-5); }
+  .hero .actions { flex-direction: column; align-items: stretch; margin-top: var(--fx-space-5); }
+  .hero .facts { grid-template-columns: 1fr; margin-top: var(--fx-space-6); }
+  .hero .fact { grid-template-columns: 1fr; padding: var(--fx-space-3) 0; }
+  .hero .fact dd { font-size: var(--fx-text-sm); }
+  main#content > .section .container-x { max-width: 820px; margin-inline: 0; padding-inline: var(--fx-space-8); }
+  main#content > .section:first-of-type, main#content > .hero + .section { border-top: 0; padding-top: var(--fx-space-7); }
+  .work-row { grid-template-columns: 1fr; }
+  .work-title, .work-copy { grid-column: 1; }
+}

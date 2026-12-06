@@ -3,7 +3,6 @@ interface CaseStudy {
   slug: string;
   title: string;
   summary: string;
-  outcome: string;
   tags: string[];
 }
 
@@ -13,21 +12,18 @@ const security: CaseStudy[] = [
     slug: "platform-sso",
     title: "Platform SSO & Identity",
     summary: "Touch ID sign-in backed by the Secure Enclave, and admin rights only when someone needs them.",
-    outcome: "500+ Macs on passwordless sign-in",
     tags: ["Jamf Connect", "Platform SSO", "Entra ID"],
   },
   {
     slug: "zero-touch",
     title: "Secure‑by‑Default Provisioning",
     summary: "Every Mac enrolls on first boot with FileVault on and security baselines applied. No more imaging.",
-    outcome: "Setup cut from 2–4 hours to under 20 minutes",
     tags: ["Jamf Pro", "Apple Business Manager", "macOS", "Bash"],
   },
   {
     slug: "patch-automation",
     title: "Patch Compliance",
     summary: "Jamf App Catalog for third-party apps, and deadlines for macOS updates.",
-    outcome: "First year every Mac ran the same macOS",
     tags: ["Jamf Pro", "App Catalog", "macOS"],
   },
 ];
@@ -37,14 +33,12 @@ const other: CaseStudy[] = [
     slug: "content-caching",
     title: "Content Caching",
     summary: "A local cache at headquarters so a macOS update downloads once, not once per Mac.",
-    outcome: "Less update traffic at headquarters",
     tags: ["Content Caching", "DNS/DHCP", "Networking"],
   },
   {
     slug: "live-streaming",
     title: "Live Streaming Infrastructure",
     summary: "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams.",
-    outcome: "Town halls for remote and in-room staff",
     tags: ["OBS Studio", "ProPresenter", "Teams"],
   },
 ];
@@ -72,7 +66,6 @@ const other: CaseStudy[] = [
                 ))}
               </ul>
             </div>
-            <p class="work-outcome">{s.outcome}</p>
           </a>
         </li>
       ))}
@@ -97,7 +90,6 @@ const other: CaseStudy[] = [
                 ))}
               </ul>
             </div>
-            <p class="work-outcome">{s.outcome}</p>
           </a>
         </li>
       ))}

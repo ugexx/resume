@@ -780,3 +780,44 @@
 
 /* Tabular figures only where numbers line up; on body text they widen hyphens. */
 .ledger-date { font-variant-numeric: tabular-nums; }
+
+/* ---- Layout preview: Index gutter ----
+   Compact intro beside the facts. Section names sit in a left gutter that
+   stays in view while you read that section. */
+@media (min-width: 960px) {
+  .hero > .container-x {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: var(--fx-space-8);
+    align-items: start;
+  }
+  .hero h1, .hero .lede, .hero .actions { grid-column: 1; }
+  .hero h1 { font-size: clamp(2.25rem, 4.2vw, 3.5rem); }
+  .hero .facts {
+    grid-column: 2; grid-row: 1 / span 3;
+    grid-template-columns: 1fr; margin-top: 0;
+  }
+  .hero .fact { grid-template-columns: 8rem minmax(0, 1fr); }
+
+  .section > .container-x {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: var(--fx-space-8);
+    align-items: start;
+  }
+  .section > .container-x > * { grid-column: 2; }
+  .section > .container-x > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    position: sticky;
+    top: 104px;
+    margin: 0;
+    font-size: var(--fx-text-xl);
+    line-height: 1.1;
+  }
+  .section { padding-top: var(--fx-space-8); }
+  .work-row { grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); column-gap: var(--fx-space-6); }
+  .ledger > li { grid-template-columns: 150px 1fr; column-gap: var(--fx-space-6); }
+  .stack-row { grid-template-columns: 150px 1fr; column-gap: var(--fx-space-6); }
+  .contact h2 { max-width: none; }
+}

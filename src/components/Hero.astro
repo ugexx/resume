@@ -1,14 +1,4 @@
 ---
-// Security record: one line per control, each backed by the resume.
-// Role and fleet size already live in the lede and Experience.
-const facts = [
-  { key: "Identity", value: "Platform SSO on 500+ Macs. Touch ID, key held in the Secure Enclave." },
-  { key: "Least privilege", value: "Just-in-time admin rights through Jamf Connect." },
-  { key: "Hardening", value: "FileVault and security baselines applied at enrollment." },
-  { key: "Patching", value: "Jamf App Catalog for every supported third-party Mac app." },
-  { key: "MDM", value: "Jamf Pro + Intune" },
-  { key: "Certified", value: "CompTIA Network+, Jamf Certified Admin, Jamf Certified Tech" },
-];
 ---
 
 <section id="home" class="hero">
@@ -18,9 +8,8 @@ const facts = [
       <span>I support the people working to save our home planet.</span>
     </h1>
 
-    <p class="lede">
-      In IT since 2016, starting on the help desk. I help run Jamf Pro for Patagonia's 500+ macOS and iOS devices, and most of that work is endpoint security: least privilege, patch management, and Macs that arrive encrypted and hardened before anyone logs in.
-    </p>
+    <slot />
+
 
     <div class="actions">
       <a href="#work" class="btn btn-primary glow">
@@ -29,14 +18,5 @@ const facts = [
       </a>
       <a href="mailto:info@coltonfouch.com" class="btn btn-secondary">info@coltonfouch.com</a>
     </div>
-
-    <dl class="facts" aria-label="Security work at a glance">
-      {facts.map((f) => (
-        <div class="fact">
-          <dt>{f.key}</dt>
-          <dd>{f.value}</dd>
-        </div>
-      ))}
-    </dl>
   </div>
 </section>

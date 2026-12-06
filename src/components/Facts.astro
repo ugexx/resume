@@ -1,0 +1,27 @@
+---
+// Security record: one line per control, each backed by the resume.
+// Role and fleet size already live in the lede and Experience.
+const facts = [
+  { key: "Identity", value: "Platform SSO on 500+ Macs. Touch ID, key held in the Secure Enclave." },
+  { key: "Least privilege", value: "Just-in-time admin rights through Jamf Connect." },
+  { key: "Hardening", value: "FileVault and security baselines applied at enrollment." },
+  { key: "Patching", value: "Jamf App Catalog for every supported third-party Mac app." },
+  { key: "MDM", value: "Jamf Pro + Intune" },
+  { key: "Certified", value: "CompTIA Network+, Jamf Certified Admin, Jamf Certified Tech" },
+];
+---
+
+<section id="glance" class="section glance" aria-labelledby="glance-h">
+  <div class="container-x">
+    <h2 id="glance-h" class="sr-only">At a glance</h2>
+
+    <dl class="facts" aria-label="Security work at a glance">
+      {facts.map((f) => (
+        <div class="fact">
+          <dt>{f.key}</dt>
+          <dd>{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -780,3 +780,53 @@
 
 /* Tabular figures only where numbers line up; on body text they widen hyphens. */
 .ledger-date { font-variant-numeric: tabular-nums; }
+
+/* ---- Layout preview: Sidebar profile ----
+   Desktop: intro and About stay in a left column; facts and work scroll on the right. */
+/* About sits inside the intro, right under the name and tagline. */
+.hero #about { border-top: 0; padding: var(--fx-space-5) 0 0; }
+.hero #about > .container-x { padding-inline: 0; }
+.hero .statement { margin: 0 0 var(--fx-space-4); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.25; max-width: none; }
+.hero .about-copy { gap: var(--fx-space-3); }
+.glance { border-top: 0; padding-top: 0; padding-bottom: var(--fx-space-6); }
+.glance .facts { margin-top: 0; }
+@media (min-width: 1100px) {
+  .site-header .container-x { max-width: 1440px; }
+  .desk-nav { margin-left: auto; }
+  .tools { margin-left: var(--fx-space-5); }
+  .desk-nav a[href="/#about"] { display: none; }
+  main#content {
+    display: grid;
+    grid-template-columns: minmax(380px, 36%) minmax(0, 1fr);
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+  main#content > * { grid-column: 2; min-width: 0; }
+  main#content > .profile {
+    grid-column: 1;
+    grid-row: 1 / span 20;
+    align-self: start;
+    position: sticky;
+    top: 73px;
+    max-height: calc(100vh - 73px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    border-right: 1px solid var(--fx-border);
+  }
+  .profile .container-x { padding-inline: var(--fx-space-7) var(--fx-space-6); }
+  .profile .hero { padding-block: var(--fx-space-7) var(--fx-space-6); }
+  .profile .hero #about { padding: var(--fx-space-4) 0 0; }
+  .hero h1 { font-size: clamp(2rem, 2.6vw, 2.6rem); line-height: 1.05; }
+  .hero h1 span + span { margin-top: var(--fx-space-3); font-size: 0.62em; line-height: 1.15; color: var(--fx-text-muted); }
+  .hero .lede { font-size: var(--fx-text-md); margin-top: var(--fx-space-5); }
+  .hero .actions { margin-top: var(--fx-space-5); }
+  .profile .statement { font-size: var(--fx-text-lg); }
+
+  main#content > .section .container-x { max-width: 840px; margin-inline: 0; padding-inline: var(--fx-space-8); }
+  main#content > .glance { padding-top: var(--fx-space-7); }
+  main#content > .glance + .section { border-top: 0; padding-top: var(--fx-space-7); }
+  .glance .facts { grid-template-columns: 1fr 1fr; column-gap: var(--fx-space-6); }
+  .glance .fact { grid-template-columns: 1fr; }
+  .work-row { grid-template-columns: 1fr; }
+  .work-title, .work-copy { grid-column: 1; }
+}

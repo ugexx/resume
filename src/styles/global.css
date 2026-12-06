@@ -783,6 +783,11 @@
 
 /* ---- Layout preview: Sidebar profile ----
    Desktop: intro and About stay in a left column; facts and work scroll on the right. */
+/* About sits inside the intro, right under the name and tagline. */
+.hero #about { border-top: 0; padding: var(--fx-space-6) 0 0; }
+.hero #about > .container-x { padding-inline: 0; }
+.hero .statement { margin: 0 0 var(--fx-space-4); font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.25; max-width: none; }
+.hero .about-copy { gap: var(--fx-space-3); }
 .glance { border-top: 0; padding-top: 0; padding-bottom: var(--fx-space-6); }
 .glance .facts { margin-top: 0; }
 @media (min-width: 1100px) {
@@ -814,10 +819,7 @@
   .hero h1 span + span { margin-top: var(--fx-space-3); font-size: 0.62em; line-height: 1.15; color: var(--fx-text-muted); }
   .hero .lede { font-size: var(--fx-text-md); margin-top: var(--fx-space-5); }
   .hero .actions { margin-top: var(--fx-space-5); }
-  .profile #about { padding-block: var(--fx-space-6) var(--fx-space-7); }
-  .profile #about h2 { font-size: var(--fx-text-xl); margin: 0 0 var(--fx-space-4); }
-  .profile .statement { font-size: var(--fx-text-lg); line-height: 1.25; max-width: none; margin: 0 0 var(--fx-space-4); }
-  .profile .about-copy { font-size: var(--fx-text-sm); line-height: 1.65; }
+  .profile .statement { font-size: var(--fx-text-lg); }
 
   main#content > .section .container-x { max-width: 840px; margin-inline: 0; padding-inline: var(--fx-space-8); }
   main#content > .glance { padding-top: var(--fx-space-7); }

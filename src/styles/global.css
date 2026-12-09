@@ -132,7 +132,6 @@
   flex: none;
 }
 
-.brand .avatar,
 .footer-brand .avatar {
   width: 36px;
   height: 36px;
@@ -289,7 +288,7 @@
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center;
+  object-position: center 22%;
   border-radius: var(--fx-radius-lg);
   border: 1px solid var(--fx-border);
   display: block;

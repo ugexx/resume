@@ -14,7 +14,6 @@ export const profile = {
 } as const;
 
 export const nav = [
-  { href: "/#work", id: "work", label: "Work" },
   { href: "/#experience", id: "experience", label: "Experience" },
   { href: "/#about", id: "about", label: "About" },
   { href: "/#contact", id: "contact", label: "Contact" },
@@ -166,6 +165,3 @@ export function caseStudy(slug: string): CaseStudy {
   if (!found) throw new Error(`Unknown case study: ${slug}`);
   return found;
 }
-
-export const securityStudies = caseStudies.filter((study) => study.group === "security");
-export const otherStudies = caseStudies.filter((study) => study.group === "other");

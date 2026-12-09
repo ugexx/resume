@@ -16,9 +16,9 @@ const { study } = Astro.props;
   <Nav />
   <main id="content">
     <article class="container-x case-top">
-      <a href="/#work" class="back-link">
+      <a href="/" class="back-link">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" /></svg>
-        All work
+        Home
       </a>
 
       <h1>{study.title}</h1>
@@ -35,7 +35,6 @@ const { study } = Astro.props;
       </div>
 
       <footer class="case-end">
-        <a href="/#work">All case studies</a>
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </footer>
     </article>

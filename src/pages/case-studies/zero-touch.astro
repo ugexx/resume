@@ -1,32 +1,30 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { caseStudy } from "../../data/site";
 
-const title = "Secure-by-Default Provisioning";
-const description = "I replaced imaging with single-touch enrollment. Every Mac enrolls on first boot with FileVault on and security baselines applied, and setup went from 2–4 hours of IT time to under 20 minutes.";
-const metric = "hours → 20min";
-const metricLabel = "Provisioning time";
+const study = caseStudy("zero-touch");
 ---
 
-<CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
-  <section class="space-y-8">
+<CaseStudyLayout study={study}>
+  <div class="case-stack">
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+      <h2>Problem</h2>
+      <p>
         Setting up a Mac took IT 2 to 4 hours. Each one had to be imaged, given a local account, loaded with apps, and enrolled in policy by hand. When hiring picked up, we fell behind, and some new employees waited days for a working laptop.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Decision</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+      <h2>Decision</h2>
+      <p>
         I replaced imaging with single-touch enrollment through Apple Business Manager (ABM) and Jamf. ABM's Automated Device Enrollment ties each Mac to our Jamf Pro server at purchase, so it enrolls itself the first time it's turned on. From there, Jamf handles configuration, apps, compliance checks, and sign-in setup.
       </p>
     </div>
 
     <!-- Architecture Diagram -->
     <div class="diagram-wrap">
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-4">Architecture: Enrollment Flow</h2>
-      <svg viewBox="0 0 840 360" class="diagram" xmlns="http://www.w3.org/2000/svg">
+      <h2 id="zero-touch-diagram" class="kicker">Architecture: Enrollment Flow</h2>
+      <svg role="img" aria-labelledby="zero-touch-diagram" viewBox="0 0 840 360" class="diagram" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arrowZT" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
             <polygon points="0 0, 10 3.5, 0 7" fill="var(--fx-primary-text)" />
@@ -70,7 +68,7 @@ const metricLabel = "Provisioning time";
         <text x="590" y="139" text-anchor="middle" fill="var(--fx-text-muted)" font-size="12">App deployments</text>
 
         <!-- Arrow 3→4 -->
-        <line x1="680" y1="100" x2="745" y2="100" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowZT)" />
+        <line x1="420" y1="172" x2="420" y2="208" stroke="var(--fx-primary-text)" stroke-width="1.5" marker-end="url(#arrowZT)" />
 
         <!-- Step 4: User Login -->
         <rect x="20" y="210" width="800" height="80" rx="6" fill="url(#boxGradZT)" stroke="var(--fx-border)" stroke-width="1" />
@@ -85,42 +83,33 @@ const metricLabel = "Provisioning time";
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Implementation</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75] mb-4">
+      <h2>Implementation</h2>
+      <p>
         The setup has five parts:
       </p>
-      <ul class="space-y-3 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
-        <li><strong class="text-text">ABM Integration:</strong> Every Mac we buy through business channels shows up in ABM already assigned to Jamf Pro. Nobody enrolls it by hand.</li>
-        <li><strong class="text-text">Prestage Enrollment:</strong> Enrollment profiles skip the setup screens we don't need, turn on FileVault, and require Platform SSO.</li>
-        <li><strong class="text-text">Setup Manager:</strong> Walks the new hire through the last few steps: region, account, and a "Welcome to Patagonia" screen.</li>
-        <li><strong class="text-text">Configuration Profiles:</strong> Wi-Fi, VPN, certificates, security settings, and compliance baselines land during enrollment, not after.</li>
-        <li><strong class="text-text">App Deployment:</strong> Office 365, security tools, and internal apps install silently as soon as enrollment finishes.</li>
+      <ul>
+        <li><strong>ABM Integration:</strong> Every Mac we buy through business channels shows up in ABM already assigned to Jamf Pro. Nobody enrolls it by hand.</li>
+        <li><strong>Prestage Enrollment:</strong> Enrollment profiles skip the setup screens we don't need, turn on FileVault, and require Platform SSO.</li>
+        <li><strong>Setup Manager:</strong> Walks the new hire through the last few steps: region, account, and a "Welcome to Patagonia" screen.</li>
+        <li><strong>Configuration Profiles:</strong> Wi-Fi, VPN, certificates, security settings, and compliance baselines land during enrollment, not after.</li>
+        <li><strong>App Deployment:</strong> Office 365, security tools, and internal apps install silently as soon as enrollment finishes.</li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
-      <ul class="space-y-2 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
-        <li>Provisioning dropped from <strong class="text-text">2–4 hours to under 20 minutes</strong> per device.</li>
-        <li>New hires have a working Mac on <strong class="text-text">day one</strong>.</li>
-        <li>Every Mac is <strong class="text-text">encrypted and locked down</strong> before anyone signs in.</li>
+      <h2>Result</h2>
+      <ul>
+        <li>Provisioning dropped from <strong>2–4 hours to under 20 minutes</strong> per device.</li>
+        <li>New hires have a working Mac on <strong>day one</strong>.</li>
+        <li>Every Mac is <strong>encrypted and locked down</strong> before anyone signs in.</li>
       </ul>
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Lessons Learned</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+      <h2>Lessons Learned</h2>
+      <p>
         People were used to IT handing them a finished laptop, so we wrote a one-page "Getting Started" guide and put it in every box. The other thing we learned: enrollment only works if the Mac can reach Jamf Cloud during setup. We added an offline enrollment fallback and gave procurement the exact network requirements to send new hires before their first day.
       </p>
     </div>
-
-    <ul class="tags" aria-label="Stack">
-      <li class="tag">Jamf Pro<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Apple Business Manager<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">macOS<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Entra ID<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Bash<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Setup Manager</li>
-    </ul>
-  </section>
+  </div>
 </CaseStudyLayout>

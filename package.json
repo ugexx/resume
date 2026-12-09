@@ -11,10 +11,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.0",
-    "@fontsource/inter": "^5.2.5",
-    "@tailwindcss/vite": "^4.1.18",
-    "astro": "^5.15.0",
-    "tailwindcss": "^4.1.18"
+    "astro": "^5.15.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

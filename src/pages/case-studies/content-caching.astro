@@ -1,42 +1,32 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { caseStudy } from "../../data/site";
 
-const title = "Content Caching";
-const description = "Apple Content Caching at headquarters, so a macOS update downloads once instead of once per Mac.";
-const metric = "Local";
-const metricLabel = "macOS updates at HQ";
+const study = caseStudy("content-caching");
 ---
 
-<CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
-  <section class="space-y-8">
+<CaseStudyLayout study={study}>
+  <div class="case-stack">
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Problem</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+      <h2>Problem</h2>
+      <p>
         Every macOS update and App Store download at headquarters came over the internet connection, once for each Mac. A major macOS release is 12GB or more.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">What I did</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+      <h2>What I did</h2>
+      <p>
         I set up Apple Content Caching at headquarters. It's built into macOS: the first Mac downloads an update from Apple, and every Mac after it pulls from the local copy. Macs find the cache on their own, as long as DNS is set up so they can resolve it.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
-      <ul class="space-y-2 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
-        <li>Big macOS updates <strong class="text-text">download once at headquarters</strong> instead of once per Mac.</li>
-        <li><strong class="text-text">No added software cost</strong>. It's built into macOS.</li>
+      <h2>Result</h2>
+      <ul>
+        <li>Big macOS updates <strong>download once at headquarters</strong> instead of once per Mac.</li>
+        <li><strong>No added software cost</strong>. It's built into macOS.</li>
       </ul>
     </div>
-
-    <ul class="tags" aria-label="Stack">
-      <li class="tag">Content Caching<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">DNS/DHCP<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Apple<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Networking<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">macOS Server</li>
-    </ul>
-  </section>
+  </div>
 </CaseStudyLayout>

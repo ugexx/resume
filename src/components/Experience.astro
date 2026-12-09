@@ -1,78 +1,20 @@
 ---
-interface Role {
-  company: string;
-  role: string;
-  dates: string;
-  desc: string;
-  tags: string[];
-}
-
-const roles: Role[] = [
-  {
-    company: "Patagonia · Ventura, CA",
-    role: "Senior Platform Manager",
-    dates: "Jul 2026 – Present",
-    desc: "Own macOS endpoint strategy for a global, hybrid workforce. Help run Jamf Pro for 500+ macOS and iOS devices. Moved 500+ Macs to Platform SSO, so people sign in with Touch ID and the key stays in the Secure Enclave. Set up just-in-time admin rights through Jamf Connect privilege elevation.",
-    tags: ["Jamf Pro", "Jamf Connect", "Platform SSO", "Entra ID"],
-  },
-  {
-    company: "Patagonia · Ventura, CA",
-    role: "Platform Manager",
-    dates: "Oct 2023 – Jul 2026",
-    desc: "Deployed Jamf App Catalog to patch every third-party macOS app Patagonia supports, and got every Mac onto the same macOS version for the first time. Replaced imaging with single-touch enrollment that cut setup from 2–4 hours to under 20 minutes. Reviewed Palo Alto Networks firewall logs to narrow down network issues before escalating. Set up Content Caching at headquarters and built the town hall live stream.",
-    tags: ["Jamf Pro", "Apple Business Manager", "Jamf App Catalog", "PAN firewall logs"],
-  },
-  {
-    company: "Patagonia · Ventura, CA",
-    role: "IT System Administrator II",
-    dates: "Oct 2022 – Oct 2023",
-    desc: "Managed 2,000+ Windows and macOS endpoints with Jamf Pro, SCCM, and Intune. Wrote PowerShell and Bash deployment scripts, configuration profiles, and patch workflows. Took the lead on Jamf Pro platform ownership and its future in our environment.",
-    tags: ["Jamf Pro", "SCCM", "Intune", "PowerShell", "Bash"],
-  },
-  {
-    company: "Patagonia · Ventura, CA",
-    role: "IT Systems Analyst",
-    dates: "Sep 2018 – Oct 2022",
-    desc: "Supported headquarters and remote employees across North America, including the fast move to hybrid work in 2020.",
-    tags: ["Zendesk", "Jamf Pro", "SCCM"],
-  },
-  {
-    company: "Guitar Center · Westlake Village, CA",
-    role: "IT Helpdesk Technician",
-    dates: "Oct 2016 – Sep 2018",
-    desc: "Supported corporate headquarters and 280+ stores. Managed the Mac fleet in Jamf Pro, Active Directory accounts, and hardware repair.",
-    tags: ["Active Directory", "Jamf Pro", "Hardware"],
-  },
-  {
-    company: "Church",
-    role: "IT & Production",
-    dates: "",
-    desc: "IT lead on staff. Moved the network from Cisco Meraki, which cost more than the church needed, to Ubiquiti UniFi, and moved all security cameras to UniFi Protect. Enforced MFA on staff accounts and deployed Bitwarden to replace sticky-note passwords. Help run the auditorium: 3 LED screens, a conference monitor, ProPresenter, a Blackmagic DeckLink Duo, and a 4 M/E video switcher.",
-    tags: ["Ubiquiti UniFi", "UniFi Protect", "MFA", "Bitwarden", "ProPresenter"],
-  },
-];
+import Chips from "./Chips.astro";
+import { roles } from "../data/site";
 ---
 
 <section id="experience" class="section">
   <div class="container-x">
     <h2>Experience</h2>
-
     <ol class="ledger">
-      {roles.map((r) => (
+      {roles.map((role) => (
         <li>
-          <p class="ledger-date">{r.dates}</p>
-          <div>
-            <h3 class="role-title">{r.role}</h3>
-            <p class="role-place">{r.company}</p>
-            <p class="role-desc">{r.desc}</p>
-            <ul class="tags" aria-label="Tools">
-              {r.tags.map((t, i) => (
-                <li class="tag">
-                  {t}{i < r.tags.length - 1 && <span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <h3 class="role-title">{role.role}</h3>
+          <p class="role-meta">
+            {role.company}{role.dates ? ` — ${role.dates}` : ""}
+          </p>
+          <p class="role-desc">{role.desc}</p>
+          <Chips tags={role.tags} />
         </li>
       ))}
     </ol>

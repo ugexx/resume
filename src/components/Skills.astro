@@ -1,27 +1,15 @@
 ---
-interface Skill {
-  cat: string;
-  items: string[];
-}
-
-const skills: Skill[] = [
-  { cat: "Identity & access", items: ["Entra ID", "Conditional Access", "MFA", "Platform SSO", "Jamf Connect", "Active Directory", "Secure Enclave", "Bitwarden"] },
-  { cat: "Endpoint security", items: ["Jamf Pro", "Intune", "SCCM", "FileVault", "Compliance baselines", "Patch management", "Apple Business Manager", "macOS", "iOS", "Windows"] },
-  { cat: "Network & security ops", items: ["Palo Alto Networks firewall log review", "SSL inspection", "Ubiquiti UniFi", "Cisco Meraki", "DNS/DHCP", "VPN", "Certificates"] },
-  { cat: "Scripting & AI", items: ["PowerShell", "Bash", "GitHub Copilot", "Claude", "Grok", "Grok Bot", "OpenCode", "Ollama"] },
-  { cat: "Certifications", items: ["CompTIA Network+", "Jamf Certified Admin", "Jamf Certified Tech"] },
-];
+import { skills } from "../data/site";
 ---
 
 <section id="stack" class="section">
   <div class="container-x">
     <h2>Stack</h2>
-
     <dl class="stack-list">
-      {skills.map((s) => (
+      {skills.map((skill) => (
         <div class="stack-row">
-          <dt class="skill-cat">{s.cat}</dt>
-          <dd class="skill-items">{s.items.join(", ")}</dd>
+          <dt class="skill-cat">{skill.cat}</dt>
+          <dd class="skill-items">{skill.items.join(", ")}</dd>
         </div>
       ))}
     </dl>

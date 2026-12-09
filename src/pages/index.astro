@@ -9,23 +9,17 @@ import Experience from "../components/Experience.astro";
 import Skills from "../components/Skills.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
-
-const title = "Colton Fouch — Senior Platform Manager";
-const description =
-  "Senior Platform Manager at Patagonia in Ventura, CA, moving into security engineering. Least privilege, patching, and secure-by-default Macs across 500+ devices.";
+import { profile } from "../data/site";
 ---
 
-<Base title={title} description={description}>
+<Base title={profile.title} description={profile.description}>
   <Nav />
   <main id="content">
-    <div class="profile">
-      <Hero>
-        <CareerNarrative />
-      </Hero>
-    </div>
+    <Hero />
     <Facts />
     <CaseStudies />
     <Experience />
+    <CareerNarrative />
     <Skills />
     <Contact />
   </main>

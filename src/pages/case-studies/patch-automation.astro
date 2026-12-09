@@ -1,34 +1,25 @@
 ---
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import { caseStudy } from "../../data/site";
 
-const title = "Patch Compliance";
-const description = "Third-party app patching through Jamf App Catalog, and the first year every Mac at Patagonia ran the same version of macOS.";
-const metric = "Same macOS";
-const metricLabel = "Across every Mac";
+const study = caseStudy("patch-automation");
 ---
 
-<CaseStudyLayout title={title} description={description} metric={metric} metricLabel={metricLabel}>
-  <section class="space-y-8">
+<CaseStudyLayout study={study}>
+  <div class="case-stack">
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">What I did</h2>
-      <p class="text-[length:var(--fx-text-md)] text-text-dim leading-[1.75]">
+      <h2>What I did</h2>
+      <p>
         I brought in Jamf App Catalog, which now patches every third-party macOS app Patagonia supports. For macOS itself, updates go out with a deadline: people can put one off for a while, and then it installs.
       </p>
     </div>
 
     <div>
-      <h2 class="text-[length:var(--fx-text-xs)] uppercase tracking-[0.12em] text-accent font-semibold mb-2">Result</h2>
-      <ul class="space-y-2 list-disc list-inside text-[length:var(--fx-text-md)] text-text-dim leading-[1.7] pl-4">
-        <li>Every supported third-party Mac app is <strong class="text-text">patched through App Catalog</strong>.</li>
-        <li>The first year <strong class="text-text">every Mac at Patagonia ran the same version of macOS</strong>.</li>
+      <h2>Result</h2>
+      <ul>
+        <li>Every supported third-party Mac app is <strong>patched through App Catalog</strong>.</li>
+        <li>The first year <strong>every Mac at Patagonia ran the same version of macOS</strong>.</li>
       </ul>
     </div>
-
-    <ul class="tags" aria-label="Stack">
-      <li class="tag">Jamf Pro<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Jamf App Catalog<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">macOS<span class="tag-sep" aria-hidden="true">&nbsp;·&nbsp;</span></li>
-      <li class="tag">Patch management</li>
-    </ul>
-  </section>
+  </div>
 </CaseStudyLayout>

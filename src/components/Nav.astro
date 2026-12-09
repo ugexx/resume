@@ -1,10 +1,6 @@
 ---
-const links = [
-  { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#contact", label: "Contact" },
-];
+import Wordmark from "./Wordmark.astro";
+import { contact, nav } from "../data/site";
 ---
 
 <a class="skip" href="#content">Skip to content</a>
@@ -19,29 +15,17 @@ const links = [
         width="128"
         height="128"
       />
-      <img
-        class="wordmark wordmark-dark"
-        src="/brand/fouch-wordmark.svg"
-        alt="FOUCH"
-        width="108"
-        height="22"
-      />
-      <img
-        class="wordmark wordmark-light"
-        src="/brand/fouch-wordmark-umber.svg"
-        alt="FOUCH"
-        width="108"
-        height="22"
-      />
+      <Wordmark />
     </a>
 
     <nav class="desk-nav" aria-label="Primary">
-      {links.map((l) => (
-        <a href={l.href} class="nav-link">{l.label}</a>
+      {nav.map((item) => (
+        <a href={item.href} class="nav-link">{item.label}</a>
       ))}
     </nav>
 
     <div class="tools">
+      <a class="pill pill-glow" href={`mailto:${contact.email}`}>Email me</a>
       <button id="theme-btn" class="icon-btn theme-btn" type="button" aria-label="Switch theme">
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -67,8 +51,8 @@ const links = [
   </div>
 
   <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile" hidden>
-    {links.map((l) => (
-      <a href={l.href}>{l.label}</a>
+    {nav.map((item) => (
+      <a href={item.href} class="nav-link">{item.label}</a>
     ))}
   </nav>
 </header>
@@ -85,7 +69,17 @@ const links = [
     btn.addEventListener("click", () => setOpen(menu.hidden));
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape" && !menu.hidden) {
+        setOpen(false);
+        btn.focus();
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (menu.hidden) return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (menu.contains(target) || btn.contains(target)) return;
+      setOpen(false);
     });
   }
 
@@ -122,23 +116,23 @@ const links = [
   });
   syncTheme();
 
-  const navLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
-  const sections = [...navLinks]
+  const deskLinks = document.querySelectorAll<HTMLAnchorElement>(".desk-nav .nav-link");
+  const allLinks = document.querySelectorAll<HTMLAnchorElement>(".nav-link");
+  const sections = [...deskLinks]
     .map((a) => document.getElementById(a.hash.slice(1)))
-    .filter((s): s is HTMLElement => !!s);
+    .filter((section): section is HTMLElement => !!section);
   if (sections.length) {
     const setActive = (id: string) => {
-      navLinks.forEach((a) => {
-        const active = a.hash === `#${id}`;
-        if (active) a.setAttribute("aria-current", "true");
+      allLinks.forEach((a) => {
+        if (a.hash === `#${id}`) a.setAttribute("aria-current", "true");
         else a.removeAttribute("aria-current");
       });
     };
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-40% 0px -55% 0px" }
+      (entries) => entries.forEach((entry) => entry.isIntersecting && setActive(entry.target.id)),
+      { rootMargin: "-30% 0px -55% 0px" }
     );
-    sections.forEach((s) => io.observe(s));
+    sections.forEach((section) => io.observe(section));
     window.addEventListener(
       "scroll",
       () => {

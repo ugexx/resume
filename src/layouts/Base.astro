@@ -6,8 +6,9 @@ export interface Props {
   image?: string;
   noindex?: boolean;
 }
-const { title, description, image, noindex = false } = Astro.props;
+const { title, description, image = "/og.jpg", noindex = false } = Astro.props;
 const siteUrl = "https://coltonfouch.com";
+const imageUrl = new URL(image, siteUrl).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -15,6 +16,8 @@ const siteUrl = "https://coltonfouch.com";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script is:inline src="/theme-init.js"></script>
+    <link rel="preload" href="/fonts/archivo-latin-standard.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -26,12 +29,14 @@ const siteUrl = "https://coltonfouch.com";
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
     <meta property="og:site_name" content="Colton Fouch" />
-    {image && <meta property="og:image" content={new URL(image, siteUrl).href} />}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    {image && <meta name="twitter:image" content={new URL(image, siteUrl).href} />}
+    <meta name="twitter:image" content={imageUrl} />
 
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={Astro.url.href} />}

@@ -7,7 +7,7 @@ export const contact = {
 export const profile = {
   title: "Colton Fouch — Senior Platform Manager",
   description:
-    "Senior Platform Manager at Patagonia in Ventura, CA, moving into security engineering. Least privilege, patching, and secure-by-default Macs across 500+ devices.",
+    "Senior Platform Manager at Patagonia in Ventura, CA. Least privilege, patching, and secure-by-default Macs across 500+ devices.",
   headline: ["Hi, I'm Colton Fouch.", "I support the people working to save our home planet."],
   contactNote:
     "If you're hiring for security engineering, or working on identity, endpoint security, or device management, email me.",

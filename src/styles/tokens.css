@@ -108,13 +108,13 @@
   --fx-border-strong: #5E6677;
   --fx-text: #F4F1EA;
   --fx-text-muted: #A3A9B6;
-  --fx-primary: #FF7F45;
-  --fx-primary-text: #FF7F45;
+  --fx-primary: #71AEFF;
+  --fx-primary-text: #71AEFF;
   --fx-on-primary: #05070D;
-  --fx-primary-hover: #FF925F;
+  --fx-primary-hover: #8BBDFF;
   --fx-accent: #F4B6C2;
   --fx-accent-text: #F4B6C2;
-  --fx-focus: #FF7F45;
+  --fx-focus: #71AEFF;
   --fx-success: #34D399;
   --fx-success-text: #5ECF9A;
   --fx-warning: #F5A524;
@@ -123,12 +123,12 @@
   --fx-danger-text: #FF6B7A;
   --fx-info: #7CC4FF;
   --fx-info-text: #7CC4FF;
-  --fx-chart-1: #FF7F45;
+  --fx-chart-1: #71AEFF;
   --fx-chart-2: #F4B6C2;
   --fx-chart-3: #7CC4FF;
   --fx-chart-4: #34D399;
   --fx-chart-5: #A3A9B6;
-  --fx-glow: 0 0 24px rgba(255,127,69,.35), 0 0 4px rgba(255,127,69,.55);
+  --fx-glow: 0 0 24px rgba(113,174,255,.35), 0 0 4px rgba(113,174,255,.55);
   --fx-shadow-card: none;
 }
 [data-theme="light"] {
@@ -140,13 +140,13 @@
   --fx-border-strong: #8C7860;
   --fx-text: #3A2A1F;
   --fx-text-muted: #5E5044;
-  --fx-primary: #B2533A;
-  --fx-primary-text: #93412B;
-  --fx-on-primary: #FFF8EE;
-  --fx-primary-hover: #9C4630;
+  --fx-primary: #71AEFF;
+  --fx-primary-text: #0054C3;
+  --fx-on-primary: #3A2A1F;
+  --fx-primary-hover: #5CA2FF;
   --fx-accent: #A85A6A;
   --fx-accent-text: #8C4555;
-  --fx-focus: #93412B;
+  --fx-focus: #0054C3;
   --fx-success: #3F6B4A;
   --fx-success-text: #3A6444;
   --fx-warning: #A26E16;
@@ -155,7 +155,7 @@
   --fx-danger-text: #9E2B25;
   --fx-info: #3E6478;
   --fx-info-text: #3B5F72;
-  --fx-chart-1: #B2533A;
+  --fx-chart-1: #0054C3;
   --fx-chart-2: #8C4555;
   --fx-chart-3: #3E6478;
   --fx-chart-4: #4A6155;
@@ -173,13 +173,13 @@
     --fx-border-strong: #8C7860;
     --fx-text: #3A2A1F;
     --fx-text-muted: #5E5044;
-    --fx-primary: #B2533A;
-    --fx-primary-text: #93412B;
-    --fx-on-primary: #FFF8EE;
-    --fx-primary-hover: #9C4630;
+    --fx-primary: #71AEFF;
+    --fx-primary-text: #0054C3;
+    --fx-on-primary: #3A2A1F;
+    --fx-primary-hover: #5CA2FF;
     --fx-accent: #A85A6A;
     --fx-accent-text: #8C4555;
-    --fx-focus: #93412B;
+    --fx-focus: #0054C3;
     --fx-success: #3F6B4A;
     --fx-success-text: #3A6444;
     --fx-warning: #A26E16;
@@ -188,7 +188,7 @@
     --fx-danger-text: #9E2B25;
     --fx-info: #3E6478;
     --fx-info-text: #3B5F72;
-    --fx-chart-1: #B2533A;
+    --fx-chart-1: #0054C3;
     --fx-chart-2: #8C4555;
     --fx-chart-3: #3E6478;
     --fx-chart-4: #4A6155;

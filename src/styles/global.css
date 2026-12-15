@@ -484,8 +484,6 @@
   font-size: clamp(2.2rem, 5vw, 3.25rem);
 }
 
-.contact .lede { margin-top: var(--fx-space-4); }
-
 .contact-actions {
   display: flex;
   flex-direction: column;

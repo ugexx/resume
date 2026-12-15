@@ -1,12 +1,11 @@
 ---
-import { contact, profile } from "../data/site";
+import { contact } from "../data/site";
 ---
 
 <section id="contact" class="section contact">
   <div class="container-x contact-row">
     <div>
       <h2>Let's talk.</h2>
-      <p class="lede">{profile.contactNote}</p>
     </div>
     <div class="contact-actions">
       <a class="pill" href={`mailto:${contact.email}`}>{contact.email}</a>

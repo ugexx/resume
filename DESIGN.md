@@ -67,7 +67,7 @@ components:
 
 ## Overview
 
-**Superseded in Dec 2026.** Every page now uses the sticker design: neutral rounded tiles, peel-off vinyl stickers, the Ventura ocean, Archivo and Inter, and the `--st-*` tokens. The notes below describe the previous FOUCH Studio look and are kept for reference.
+**Superseded in Dec 2026.** Every page is now a painted film: violet shadow, golden light, one palette (`--film-*` tokens), Archivo set wide and heavy for titles, Inter for reading. Text sits over a violet shade at the lower left, or on the right when the shot's subject is on the left. The notes below describe the earlier FOUCH Studio look and are kept for reference.
 
 **Creative North Star: "Studio supply sheet."**
 

@@ -84,3 +84,18 @@ export const skills: Skill[] = [
   { cat: "Scripting & AI", items: ["PowerShell", "Bash", "GitHub Copilot", "Claude", "Grok", "Grok Bot", "OpenCode", "Ollama"] },
   { cat: "Certifications", items: ["CompTIA Network+", "Jamf Certified Admin", "Jamf Certified Tech"] },
 ];
+
+export interface Song {
+  title: string;
+  artist: string;
+  url: string;
+}
+
+/** Recent plays, copied from Spotify by hand. Spotify asks that every song link back to it. */
+export const songs: Song[] = [
+  { title: "Are you holding on?", artist: "Memphis LK", url: "https://open.spotify.com/track/7tGD9cSJDw687rsBENBYdx" },
+  { title: "In My Room", artist: "Julia Wolf", url: "https://open.spotify.com/track/2Ui2JtVjnbHZuExldryCOA" },
+  { title: "Oxygen", artist: "Kings Kaleidoscope", url: "https://open.spotify.com/track/5GkXehgbVpoEPCnVf840be" },
+  { title: "!BAD SENSORY!", artist: "Primrose", url: "https://open.spotify.com/track/7i4exCE8i1zonnFIEJwcQd" },
+];
+export const songsAsOf = "December 23, 2026";

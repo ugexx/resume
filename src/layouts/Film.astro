@@ -1,0 +1,27 @@
+---
+import "../styles/tokens.css";
+import "../styles/film.css";
+import Head from "../components/Head.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which list of camera shots to use: see src/scripts/film.js. */
+  film: "home" | "work" | "lost";
+  noindex?: boolean;
+}
+const { film, ...head } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <Head {...head} />
+  <body data-film={film}>
+    <a class="skip" href="#m">Skip to content</a>
+    <div class="edge"></div><div class="edge"></div>
+    <div id="stage"><canvas id="c" role="img" aria-label="A painting that moves: Colton at his desk with his daughter on his lap, pointing at a 3D printer making an orange octopus. Behind them, the sun sets over the Ventura pier."></canvas></div>
+    <slot />
+    <script>
+      import "../scripts/film.js";
+    </script>
+  </body>
+</html>

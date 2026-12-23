@@ -48,14 +48,4 @@
 .fs[data-art="vta"] .fw { --edge: 15.6; }
 .slot[data-art="print"] { aspect-ratio: 140 / 140; }
 .fs[data-art="print"] .fw { --edge: 10.4; }
-.fs .tb { font-weight: 800; font-stretch: 116%; }
-.fs .tm { font-weight: 600; }
-.slot[data-art="sso"] { aspect-ratio: 250 / 92; }
-.fs[data-art="sso"] .fw { --edge: 16.2; }
-.slot[data-art="twenty"] { aspect-ratio: 180 / 124; }
-.fs[data-art="twenty"] .fw { --edge: 13.4; }
-.slot[data-art="same"] { aspect-ratio: 130 / 130; }
-.fs[data-art="same"] .fw { --edge: 9.7; }
-.slot[data-art="cache"] { aspect-ratio: 200 / 96; }
-.fs[data-art="cache"] .fw { --edge: 14.9; }
 .slot[data-art="photo"] { aspect-ratio: 640 / 764; }

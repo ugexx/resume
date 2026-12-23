@@ -2,7 +2,7 @@
 import Page from "../layouts/Page.astro";
 import Ocean from "../components/Ocean.astro";
 import Slot from "../components/Slot.astro";
-import { caseStudies, contact, facts, profile, roles, skills } from "../data/site";
+import { contact, facts, profile, roles, skills } from "../data/site";
 
 const [now, ...before] = roles;
 ---
@@ -17,17 +17,6 @@ const [now, ...before] = roles;
     <Slot k="photo" />
     <Ocean front />
   </section>
-
-  <h2 class="hd" id="cases">Case studies</h2>
-  <div class="cases">
-    {caseStudies.map((study) => (
-      <article class="t case" id={`case-${study.slug}`}>
-        <Slot k={study.sticker} />
-        <h3><a href={`/case-studies/${study.slug}/`}>{study.title}</a></h3>
-        <p>{study.summary}</p>
-      </article>
-    ))}
-  </div>
 
   <h2 class="hd" id="experience">Experience</h2>
   <section class="t dark now" id="current">

@@ -2,7 +2,7 @@
 import stickers from "../../art/stickers.json";
 export const ART = Object.fromEntries(Object.entries(stickers.art).map(([k, a]) => [k, [a.box, a.svg]]));
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const NAME={dog:'Black lab on a surfboard',asset:'IT asset tag',four:'4:00 in the morning',bib:'5K race bib',print:'3D printer',bot:'Robot',wsun:'Sun',wmoon:'Moon',wcloud:'Cloud',wpart:'Sun and cloud',wrain:'Rain cloud',wfog:'Fog',vta:'Ventura',still:'Be still',sun:'Sunrise',year:'2027',word:'Fouch',photo:'Photo of Colton',sso:'Passwordless',twenty:'Under 20 minutes',same:'Every Mac up to date',cache:'Download once'};
+const NAME={dog:'Black lab on a surfboard',asset:'IT asset tag',four:'4:00 in the morning',bib:'5K race bib',print:'3D printer',bot:'Robot',wsun:'Sun',wmoon:'Moon',wcloud:'Cloud',wpart:'Sun and cloud',wrain:'Rain cloud',wfog:'Fog',vta:'Ventura',still:'Be still',sun:'Sunrise',year:'2027',word:'Fouch',photo:'Photo of Colton'};
 let uid=0;export const box=k=>k==='photo'?[0,0,640,764]:ART[k][0].split(' ').map(Number),art=k=>k==='photo'?'<img class="fs photo" src="/portrait.jpg" alt="" width="640" height="764" draggable="false">':`<svg class="fs" data-art="${k}" viewBox="${ART[k][0]}" aria-hidden="true"><g class="fw">${ART[k][1]}</g><g>${ART[k][1]}</g></svg>`;
 function make(k,id){const b=document.createElement('button');b.className='st';b.type='button';b.dataset.k=k;b.dataset.id=id;b.setAttribute('aria-label',(NAME[k]||k)+' sticker. Drag it, or move it with the arrow keys.');b.innerHTML=art(k);return b}
 /* saved places: id -> {k,t,x,y,w,a,c}, x and y as a share of the tile they sit on */

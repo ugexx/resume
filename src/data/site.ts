@@ -66,7 +66,7 @@ export const roles: Role[] = [
   {
     company: "Church",
     role: "IT & Production",
-    dates: "Until Dec 2026",
+    dates: "Dec 2024 – Dec 2026",
     desc: "IT lead on staff. Moved the network from Cisco Meraki, which cost more than the church needed, to Ubiquiti UniFi, and moved all security cameras to UniFi Protect. Enforced MFA on staff accounts and deployed Bitwarden to replace sticky-note passwords. Helped run the auditorium: 3 LED screens, a conference monitor, ProPresenter, a Blackmagic DeckLink Duo, and a 4 M/E video switcher.",
     tags: ["Ubiquiti UniFi", "UniFi Protect", "MFA", "Bitwarden", "ProPresenter"],
   },

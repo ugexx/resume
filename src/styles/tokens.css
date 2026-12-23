@@ -198,3 +198,55 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { :root { --fx-dur-fast: 0ms; --fx-dur: 0ms; --fx-dur-slow: 0ms; } }
+
+/* Sticker homepage. Follows the same data-theme choice through color-scheme. */
+:root {
+  --st-bg: light-dark(#e7e5df, #0f1012);
+  --st-tile: light-dark(#f7f6f2, #1b1c20);
+  --st-fg: light-dark(#15171b, #f3f2ee);
+  --st-muted: light-dark(#5a5d64, #a9acb4);
+  --st-line: light-dark(#dedcd4, #303238);
+  --st-day-sky: #a9d3e6;
+  --st-day-haze: #f3e9d6;
+  --st-day-sun: #fff6de;
+  --st-day-sea-1: #2f86a5;
+  --st-day-sea-2: #1a6585;
+  --st-day-sea-3: #0d435e;
+  --st-day-ink: #0c2433;
+  --st-dusk-sky: #3c4a86;
+  --st-dusk-haze: #ffab78;
+  --st-dusk-sun: #ffe3b0;
+  --st-dusk-sea-1: #7b5f86;
+  --st-dusk-sea-2: #3f4a78;
+  --st-dusk-sea-3: #1f2b55;
+  --st-night-sky: #070d18;
+  --st-night-haze: #274a66;
+  --st-night-sun: #eef0ea;
+  --st-night-sea-1: #1b4259;
+  --st-night-sea-2: #113044;
+  --st-night-sea-3: #0a1f2f;
+  --st-grey-sky: #a9b7c0;
+  --st-grey-haze: #e2e2dc;
+  --st-grey-sun: #eeeeea;
+  --st-grey-sea-1: #5d7f8d;
+  --st-grey-sea-2: #3f6374;
+  --st-grey-sea-3: #264654;
+  --st-white: #fff;
+  --st-ink: #15171b;
+  --st-ink-muted: #b9bcc4;
+  --st-ink-line: #4a4d55;
+  --st-ink-text: #eceae4;
+  --st-focus: #1463ff;
+  --st-metal-1: #59636f;
+  --st-metal-2: #39414c;
+  --st-metal-3: #2a313a;
+  --st-hinge-1: #0e1115;
+  --st-hinge-2: #2b3139;
+  --st-base-1: #c3c9d0;
+  --st-base-2: #7d8691;
+  --st-base-3: #4a525d;
+  --st-base-4: #2c323a;
+  --st-lid-text: #c6ccd4;
+  --st-mark: #b4bdc7;
+  --st-mark-cut: #4a545f;
+}

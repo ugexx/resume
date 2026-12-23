@@ -8,7 +8,6 @@ export const profile = {
   title: "Colton Fouch — Senior Platform Manager",
   description:
     "Senior Platform Manager at Patagonia in Ventura, CA. Least privilege, patching, and secure-by-default Macs across 500+ devices.",
-  headline: ["Hi, I'm Colton Fouch.", "I support the people working to save our home planet."],
 } as const;
 
 export const facts = [

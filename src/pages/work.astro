@@ -1,29 +1,17 @@
 ---
 import Page from "../layouts/Page.astro";
-import Ocean from "../components/Ocean.astro";
 import Slot from "../components/Slot.astro";
 import { contact, facts, profile, roles, skills } from "../data/site";
 
 const [now, ...before] = roles;
 ---
 <Page title={profile.title} description={profile.description}>
-  <section class="t" id="hero">
-    <Ocean />
-    <div class="tx">
-      <p class="hi">{profile.headline[0]}</p>
-      <h1>{profile.headline[1]}</h1>
-      <p>{profile.description}</p>
-    </div>
-    <Slot k="photo" />
-    <Ocean front />
-  </section>
-
-  <h2 class="hd" id="experience">Experience</h2>
+  <h1 class="hd top" id="experience">Work</h1>
   <section class="t dark now" id="current">
     <Slot k="asset" />
     <div>
       <p class="when">{now.dates}</p>
-      <h3>{now.role}</h3>
+      <h2>{now.role}</h2>
       <p class="co">{now.company}</p>
       <p>{now.desc}</p>
       <ul class="tags" aria-label="Tools">{now.tags.map((tag) => <li>{tag}</li>)}</ul>
@@ -34,7 +22,7 @@ const [now, ...before] = roles;
       <li>
         <p class="when">{role.dates}</p>
         <div>
-          <h3>{role.role}</h3>
+          <h2>{role.role}</h2>
           <p class="co">{role.company}</p>
           <p>{role.desc}</p>
           <ul class="tags" aria-label="Tools">{role.tags.map((tag) => <li>{tag}</li>)}</ul>
@@ -54,7 +42,8 @@ const [now, ...before] = roles;
   </dl>
 
   <section class="t copy" id="about">
-    <h2>About</h2>
+    <Slot k="photo" />
+    <h2>How I got here</h2>
     <p>I've worked in IT since 2016. I started on the help desk at <strong>Guitar Center</strong>, managing the Mac fleet across 280+ retail locations. I did hands-on support, fixed hardware, and ran Jamf Pro. When something broke there, a store couldn't open on time.</p>
     <p>I joined <strong>Patagonia</strong> in 2018 as a Systems Analyst and moved up to System Administrator II, Platform Manager, and now Senior Platform Manager. Today I own macOS endpoint strategy, help run Jamf Pro for 500+ macOS and iOS devices, and run the live production setup.</p>
     <p>Endpoint security is most of the job: least privilege, patch management, and Macs that are encrypted and hardened before anyone logs in. I still think about the person on the other end of the ticket, because for years I was the one who had to answer it.</p>

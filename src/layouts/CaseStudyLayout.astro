@@ -1,43 +1,30 @@
 ---
-import Base from "./Base.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
-import Chips from "../components/Chips.astro";
-import { contact, type CaseStudy } from "../data/site";
+import Page from "./Page.astro";
+import Slot from "../components/Slot.astro";
+import { caseStudies, type CaseStudy } from "../data/site";
 
 interface Props {
   study: CaseStudy;
 }
 
 const { study } = Astro.props;
+const next = caseStudies[(caseStudies.findIndex((s) => s.slug === study.slug) + 1) % caseStudies.length];
 ---
-
-<Base title={`${study.title} — Colton Fouch`} description={study.description}>
-  <Nav />
-  <main id="content">
-    <article class="container-x case-top">
-      <a href="/work/" class="back-link">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7.5 3.5 3 8l4.5 4.5" /></svg>
-        Work
-      </a>
-
+<Page title={`${study.title} — Colton Fouch`} description={study.description}>
+  <header class="t dark lead" id="lead">
+    <div>
+      <a class="back" href="/work/">&larr; Work</a>
       <h1>{study.title}</h1>
-      <p class="case-dek">{study.description}</p>
-
-      <p class="metric">
-        <span class="metric-label">{study.metricLabel}</span>
-        <span class="metric-value">{study.metric}</span>
-      </p>
-
-      <div class="case-body">
-        <slot />
-        <Chips tags={study.tags} label="Stack" />
-      </div>
-
-      <footer class="case-end">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      </footer>
-    </article>
-  </main>
-  <Footer />
-</Base>
+      <p>{study.description}</p>
+      <ul class="tags" aria-label="Tools">{study.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+    <Slot k={study.sticker} />
+  </header>
+  <article class="t case-body" id="body">
+    <slot />
+  </article>
+  <a class="t next" id="next" href={`/case-studies/${next.slug}/`}>
+    <span>Next case study</span>
+    <strong>{next.title}</strong>
+  </a>
+</Page>

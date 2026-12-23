@@ -11,12 +11,6 @@ export const profile = {
   headline: ["Hi, I'm Colton Fouch.", "I support the people working to save our home planet."],
 } as const;
 
-export const nav = [
-  { href: "/work/#experience", id: "experience", label: "Experience" },
-  { href: "/work/#about", id: "about", label: "About" },
-  { href: "/work/#contact", id: "contact", label: "Contact" },
-] as const;
-
 export const facts = [
   { key: "Identity", value: "Platform SSO on 500+ Macs. Touch ID, key held in the Secure Enclave." },
   { key: "Least privilege", value: "Just-in-time admin rights through Jamf Connect." },
@@ -73,8 +67,8 @@ export const roles: Role[] = [
   {
     company: "Church",
     role: "IT & Production",
-    dates: "",
-    desc: "IT lead on staff. Moved the network from Cisco Meraki, which cost more than the church needed, to Ubiquiti UniFi, and moved all security cameras to UniFi Protect. Enforced MFA on staff accounts and deployed Bitwarden to replace sticky-note passwords. Help run the auditorium: 3 LED screens, a conference monitor, ProPresenter, a Blackmagic DeckLink Duo, and a 4 M/E video switcher.",
+    dates: "Until Dec 2026",
+    desc: "IT lead on staff. Moved the network from Cisco Meraki, which cost more than the church needed, to Ubiquiti UniFi, and moved all security cameras to UniFi Protect. Enforced MFA on staff accounts and deployed Bitwarden to replace sticky-note passwords. Helped run the auditorium: 3 LED screens, a conference monitor, ProPresenter, a Blackmagic DeckLink Duo, and a 4 M/E video switcher.",
     tags: ["Ubiquiti UniFi", "UniFi Protect", "MFA", "Bitwarden", "ProPresenter"],
   },
 ];
@@ -101,6 +95,8 @@ export interface CaseStudy {
   description: string;
   tags: string[];
   group: CaseGroup;
+  /** Sticker in art/stickers.json that stands for the result. */
+  sticker: "sso" | "twenty" | "same" | "cache" | "live";
   metric: string;
   metricLabel: string;
 }
@@ -108,6 +104,7 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "platform-sso",
+    sticker: "sso",
     title: "Platform SSO & Identity",
     summary: "Touch ID sign-in backed by the Secure Enclave, and admin rights only when someone needs them.",
     description: "I moved 500+ Macs from passwords to Touch ID sign-in with Platform SSO, with the key held in the Secure Enclave.",
@@ -118,6 +115,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "zero-touch",
+    sticker: "twenty",
     title: "Secure-by-Default Provisioning",
     summary: "Every Mac enrolls on first boot with FileVault on and security baselines applied. No more imaging.",
     description: "I replaced imaging with single-touch enrollment. Every Mac enrolls on first boot with FileVault on and security baselines applied, and setup went from 2–4 hours of IT time to under 20 minutes.",
@@ -128,6 +126,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "patch-automation",
+    sticker: "same",
     title: "Patch Compliance",
     summary: "Jamf App Catalog for third-party apps, and deadlines for macOS updates.",
     description: "Third-party app patching through Jamf App Catalog, and the first year every Mac at Patagonia ran the same version of macOS.",
@@ -138,6 +137,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "content-caching",
+    sticker: "cache",
     title: "Content Caching",
     summary: "A local cache at headquarters so a macOS update downloads once, not once per Mac.",
     description: "Apple Content Caching at headquarters, so a macOS update downloads once instead of once per Mac.",
@@ -148,6 +148,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "live-streaming",
+    sticker: "live",
     title: "Live Streaming Infrastructure",
     summary: "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams.",
     description: "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams, for hybrid town halls.",

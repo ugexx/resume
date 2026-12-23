@@ -3,6 +3,8 @@ import "../styles/tokens.css";
 import "../styles/stickers.css";
 import "../styles/sticker-art.css";
 import Head from "../components/Head.astro";
+import Ocean from "../components/Ocean.astro";
+import PageFooter from "../components/PageFooter.astro";
 import Slot from "../components/Slot.astro";
 import stickers from "../../art/stickers.json";
 import { contact } from "../data/site";
@@ -18,10 +20,10 @@ import { contact } from "../data/site";
     <svg class="defs" aria-hidden="true"><defs set:html={stickers.defs} /></svg>
     <main id="m">
  <section class="t" id="hero">
-  <div class="sc"><svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="890" cy="372" r="118" fill="var(--sun)"/><path class="w1" fill="var(--s1)" d="M0 402c67-15 133-15 200 0s133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0V640H0z"/><path class="wb" fill="var(--s2)" d="M-400 462c67-17 133-17 200 0s133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0V640H-400z"/></svg></div>
+  <Ocean />
   <div class="tx"><h1>Colton Fouch</h1><p>Dad first. Macs all week, 3D printing before bed. The stickers peel off, so go ahead.</p><nav class="links" aria-label="Main"><a href="/work/">See my work</a><a href={`mailto:${contact.email}`}>Say hi</a></nav></div>
   <Slot k="dog" />
-  <div class="sc fr"><svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="w3" fill="var(--s3)" d="M0 566c67-15 133-15 200 0s133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0V640H0z"/></svg></div>
+  <Ocean front />
  </section>
  <section class="t" id="wx" aria-label="Weather in Ventura"><div class="slot" id="wslot" data-art="wsun"></div><div id="now"><div id="temp"></div><div><h2 id="wt">Ventura, California</h2><p id="wd">Checking the sky.</p></div></div><ul id="days"></ul></section>
  <section class="t w2" id="work"><Slot k="asset" /><h2>Most of my job is security.</h2><p>I look after 500+ Macs at Patagonia: patching, hardening and least privilege.</p><ul class="chips"><li><a href="/case-studies/platform-sso/">Platform SSO</a></li><li><a href="/case-studies/zero-touch/">Single-touch setup</a></li><li><a href="/case-studies/live-streaming/">Live streaming</a></li></ul></section>
@@ -32,15 +34,10 @@ import { contact } from "../data/site";
  <section class="t" id="lab"><Slot k="bot" /><h2>Home lab</h2><p>AI helpers I built and host myself.</p></section>
  <section class="t" id="lap" aria-label="My laptop lid"><div id="lid"><svg id="mark" viewBox="240 52 235 162" aria-hidden="true"><g fill="var(--st-mark)"><path d="M284 106C285 78 314 58 346 59C366 60 380 71 389 88C404 92 424 92 441 95C458 97 467 107 466 119C465 130 463 140 460 151C457 163 442 169 427 171C414 181 396 187 374 189C332 194 288 166 284 106Z"/><path d="M286 100C280 130 264 148 250 162C284 196 326 210 368 203L374 172Z"/></g><path fill="var(--st-mark-cut)" d="M296 90C306 74 330 72 343 86C351 96 349 116 342 132C337 143 331 153 324 158C317 162 311 157 307 148C299 130 288 108 296 90Z"/><circle cx="371" cy="105" r="6" fill="var(--st-mark-cut)"/><path fill="var(--st-mark-cut)" d="M441 92C458 94 470 105 468 119C466 129 456 131 449 127C446 117 434 110 434 101C434 96 437 92 441 92Z"/></svg><p>There’s room on my laptop. Add one.</p></div></section>
  <section class="t" id="sheet"><h2>Take a few</h2><div id="grid"></div><button class="b" id="back">Put everything back</button></section>
- <footer>
-    <span>&copy; {new Date().getFullYear()} Colton Fouch</span>
-    <a href={`mailto:${contact.email}`}>{contact.email}</a>
-    <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
-    <a class="push" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo</a>
-  </footer>
+ <PageFooter weather />
     </main>
     <script>
-      import "../scripts/stickers.js";
+      import "../scripts/home.js";
     </script>
   </body>
 </html>

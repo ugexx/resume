@@ -67,6 +67,8 @@ components:
 
 ## Overview
 
+**Superseded in Dec 2026.** Every page now uses the sticker design: neutral rounded tiles, peel-off vinyl stickers, the Ventura ocean, Archivo and Inter, and the `--st-*` tokens. The notes below describe the previous FOUCH Studio look and are kept for reference.
+
 **Creative North Star: "Studio supply sheet."**
 
 The site is a night studio that switches to coast light. Night `#05070D` is the ground, Graphite holds the record, and Sunset Orange appears as the signature: the primary action and one glow. Cream mode swaps the ground to Adobe Cream and the accent to Low Sun. The clay avatar and the FOUCH wordmark are the personal mark. The old blue terminal is not part of this system.

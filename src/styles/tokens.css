@@ -205,6 +205,7 @@
   --st-tile: light-dark(#f7f6f2, #1b1c20);
   --st-fg: light-dark(#15171b, #f3f2ee);
   --st-muted: light-dark(#5a5d64, #a9acb4);
+  --st-link: light-dark(#0f4fd0, #8fb4ff);
   --st-line: light-dark(#dedcd4, #303238);
   --st-day-sky: #a9d3e6;
   --st-day-haze: #f3e9d6;

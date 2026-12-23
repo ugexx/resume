@@ -1,43 +1,60 @@
 ---
-import "../styles/tokens.css";
-import "../styles/stickers.css";
-import "../styles/sticker-art.css";
-import Head from "../components/Head.astro";
-import Ocean from "../components/Ocean.astro";
-import PageFooter from "../components/PageFooter.astro";
-import Slot from "../components/Slot.astro";
-import stickers from "../../art/stickers.json";
-import { contact } from "../data/site";
+import Film from "../layouts/Film.astro";
+import { contact, songs, songsAsOf } from "../data/site";
 ---
-<!doctype html>
-<html lang="en">
-  <Head
-    title="Colton Fouch"
-    description="Dad first. Macs all week, 3D printing before bed. Colton Fouch looks after 500+ Macs at Patagonia in Ventura, CA."
-  />
-  <body>
-    <a class="skip" href="#m">Skip to content</a>
-    <svg class="defs" aria-hidden="true"><defs set:html={stickers.defs} /></svg>
-    <main id="m">
- <section class="t" id="hero">
-  <Ocean />
-  <div class="tx"><h1>Colton Fouch</h1><p>Dad first. Macs all week, 3D printing before bed. The stickers peel off, so go ahead.</p><nav class="links" aria-label="Main"><a href="/work/">See my work</a><a href={`mailto:${contact.email}`}>Say hi</a></nav></div>
-  <Slot k="dog" />
-  <Ocean front />
- </section>
- <section class="t" id="wx" aria-label="Weather in Ventura"><div class="slot" id="wslot" data-art="wsun"></div><div id="now"><div id="temp"></div><div><h2 id="wt">Ventura, California</h2><p id="wd">Checking the sky.</p></div></div><ul id="days"></ul></section>
- <section class="t w2" id="work"><Slot k="asset" /><h2>Most of my job is security.</h2><p>I look after 500+ Macs at Patagonia: patching, hardening and least privilege.</p></section>
- <section class="t" id="family"><Slot k="dad" /><h2>Dad</h2><p>Everything else gets scheduled around this.</p></section>
- <section class="t" id="faith"><Slot k="four" /><h2>Mornings</h2><p>15 to 30 quiet minutes in the Bible before the house is up.</p></section>
- <section class="t w2" id="run"><Slot k="bib" /><h2>Running</h2><p>New at it, and sticking with it.</p></section>
- <section class="t" id="print"><Slot k="print" /><h2>3D printing</h2><p>Organizers, ornaments and the odd repair.</p></section>
- <section class="t" id="lab"><Slot k="bot" /><h2>Home lab</h2><p>AI helpers I built and host myself.</p></section>
- <section class="t" id="lap" aria-label="My laptop lid"><div id="lid"><svg id="mark" viewBox="240 52 235 162" aria-hidden="true"><g fill="var(--st-mark)"><path d="M284 106C285 78 314 58 346 59C366 60 380 71 389 88C404 92 424 92 441 95C458 97 467 107 466 119C465 130 463 140 460 151C457 163 442 169 427 171C414 181 396 187 374 189C332 194 288 166 284 106Z"/><path d="M286 100C280 130 264 148 250 162C284 196 326 210 368 203L374 172Z"/></g><path fill="var(--st-mark-cut)" d="M296 90C306 74 330 72 343 86C351 96 349 116 342 132C337 143 331 153 324 158C317 162 311 157 307 148C299 130 288 108 296 90Z"/><circle cx="371" cy="105" r="6" fill="var(--st-mark-cut)"/><path fill="var(--st-mark-cut)" d="M441 92C458 94 470 105 468 119C466 129 456 131 449 127C446 117 434 110 434 101C434 96 437 92 441 92Z"/></svg><p>There’s room on my laptop. Add one.</p></div></section>
- <section class="t" id="sheet"><h2>Take a few</h2><div id="grid"></div><button class="b" id="back">Put everything back</button></section>
- <PageFooter weather />
-    </main>
-    <script>
-      import "../scripts/home.js";
-    </script>
-  </body>
-</html>
+<Film
+  film="home"
+  title="Colton Fouch"
+  description="Dad first. Macs all week, 3D printing before bed. Colton Fouch looks after 500+ Macs at Patagonia in Ventura, CA."
+>
+  <main id="m">
+    <section class="s" id="top" data-shot>
+      <div>
+        <h1>Colton<br />Fouch</h1>
+        <div class="lead">
+          <p>Dad first. Macs all week, 3D printing before bed.</p>
+          <nav class="go" aria-label="Main">
+            <a class="b m" href="/work/">See my work</a>
+            <button class="b snd" type="button" aria-pressed="false">Play music</button>
+            <button class="b" id="again" type="button">Replay intro</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="s" id="wx" data-shot>
+      <div>
+        <h2 id="wt">Ventura, California</h2>
+        <div class="now"><span class="big" id="temp"></span><p id="wd">Checking the sky.</p></div>
+        <ul id="days" aria-label="Next five days"></ul>
+        <small>Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
+      </div>
+    </section>
+
+    <section class="s" id="work" data-shot><div><h2>Most of my job is security.</h2><p>I look after 500+ Macs at Patagonia: patching, hardening and least privilege.</p></div></section>
+    <section class="s" id="family" data-shot><div><h2>Dad</h2><p>Everything else gets scheduled around this.</p></div></section>
+    <section class="s r up" id="faith" data-shot><div><h2>Mornings</h2><p>15 to 30 quiet minutes in the Bible before the house is up.</p></div></section>
+    <section class="s r" id="run" data-shot><div><h2>Running</h2><p>New at it, and sticking with it.</p></div></section>
+    <section class="s" id="print" data-shot><div><h2>3D printing</h2><p>Organizers, ornaments and the odd repair.</p></div></section>
+    <section class="s" id="lab" data-shot><div><h2>Home lab</h2><p>AI helpers I built and host myself.</p></div></section>
+
+    <section class="s r" id="mu" data-shot>
+      <div>
+        <h2>What I’ve been playing</h2>
+        <ol>{songs.map((song) => <li><a href={song.url} target="_blank" rel="noopener">{song.title}<span>{song.artist}</span></a></li>)}</ol>
+        <small>From my recent plays on Spotify, {songsAsOf}</small>
+      </div>
+    </section>
+
+    <section class="s" id="end" data-shot>
+      <div>
+        <h2>Say hi</h2>
+        <p><a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
+        <small>&copy; {new Date().getFullYear()} Colton Fouch</small>
+      </div>
+    </section>
+  </main>
+  <script>
+    import "../scripts/weather.js";
+  </script>
+</Film>

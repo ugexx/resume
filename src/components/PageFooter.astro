@@ -1,0 +1,14 @@
+---
+import { contact } from "../data/site";
+interface Props {
+  weather?: boolean;
+}
+const { weather = false } = Astro.props;
+---
+<footer>
+  <span>&copy; {new Date().getFullYear()} Colton Fouch</span>
+  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+  <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+  <button id="theme" type="button">Light or dark</button>
+  {weather && <a class="push" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather by Open-Meteo</a>}
+</footer>

@@ -1,0 +1,39 @@
+---
+import "../styles/tokens.css";
+import "../styles/stickers.css";
+import "../styles/sticker-art.css";
+import "../styles/pages.css";
+import Head from "../components/Head.astro";
+import PageFooter from "../components/PageFooter.astro";
+import stickers from "../../art/stickers.json";
+import { contact } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+---
+<!doctype html>
+<html lang="en">
+  <Head {...Astro.props} />
+  <body>
+    <a class="skip" href="#m">Skip to content</a>
+    <svg class="defs" aria-hidden="true"><defs set:html={stickers.defs} /></svg>
+    <header class="bar">
+      <a class="home" href="/">Colton Fouch</a>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/work/">Work</a>
+        <a class="solid" href={`mailto:${contact.email}`}>Say hi</a>
+      </nav>
+    </header>
+    <main id="m" class="page">
+      <slot />
+      <PageFooter />
+    </main>
+    <script>
+      import "../scripts/page.js";
+    </script>
+  </body>
+</html>

@@ -8,14 +8,7 @@ export const profile = {
   title: "Colton Fouch — Senior Platform Manager",
   description:
     "Senior Platform Manager at Patagonia in Ventura, CA. Least privilege, patching, and secure-by-default Macs across 500+ devices.",
-  headline: ["Hi, I'm Colton Fouch.", "I support the people working to save our home planet."],
 } as const;
-
-export const nav = [
-  { href: "/work/#experience", id: "experience", label: "Experience" },
-  { href: "/work/#about", id: "about", label: "About" },
-  { href: "/work/#contact", id: "contact", label: "Contact" },
-] as const;
 
 export const facts = [
   { key: "Identity", value: "Platform SSO on 500+ Macs. Touch ID, key held in the Secure Enclave." },
@@ -73,8 +66,8 @@ export const roles: Role[] = [
   {
     company: "Church",
     role: "IT & Production",
-    dates: "",
-    desc: "IT lead on staff. Moved the network from Cisco Meraki, which cost more than the church needed, to Ubiquiti UniFi, and moved all security cameras to UniFi Protect. Enforced MFA on staff accounts and deployed Bitwarden to replace sticky-note passwords. Help run the auditorium: 3 LED screens, a conference monitor, ProPresenter, a Blackmagic DeckLink Duo, and a 4 M/E video switcher.",
+    dates: "Until Dec 2026",
+    desc: "IT lead on staff. Moved the network from Cisco Meraki, which cost more than the church needed, to Ubiquiti UniFi, and moved all security cameras to UniFi Protect. Enforced MFA on staff accounts and deployed Bitwarden to replace sticky-note passwords. Helped run the auditorium: 3 LED screens, a conference monitor, ProPresenter, a Blackmagic DeckLink Duo, and a 4 M/E video switcher.",
     tags: ["Ubiquiti UniFi", "UniFi Protect", "MFA", "Bitwarden", "ProPresenter"],
   },
 ];
@@ -91,75 +84,3 @@ export const skills: Skill[] = [
   { cat: "Scripting & AI", items: ["PowerShell", "Bash", "GitHub Copilot", "Claude", "Grok", "Grok Bot", "OpenCode", "Ollama"] },
   { cat: "Certifications", items: ["CompTIA Network+", "Jamf Certified Admin", "Jamf Certified Tech"] },
 ];
-
-export type CaseGroup = "security" | "other";
-
-export interface CaseStudy {
-  slug: string;
-  title: string;
-  summary: string;
-  description: string;
-  tags: string[];
-  group: CaseGroup;
-  metric: string;
-  metricLabel: string;
-}
-
-export const caseStudies: CaseStudy[] = [
-  {
-    slug: "platform-sso",
-    title: "Platform SSO & Identity",
-    summary: "Touch ID sign-in backed by the Secure Enclave, and admin rights only when someone needs them.",
-    description: "I moved 500+ Macs from passwords to Touch ID sign-in with Platform SSO, with the key held in the Secure Enclave.",
-    tags: ["Jamf Connect", "Platform SSO", "Entra ID", "Secure Enclave", "macOS", "Touch ID"],
-    group: "security",
-    metric: "Passwordless",
-    metricLabel: "Authentication",
-  },
-  {
-    slug: "zero-touch",
-    title: "Secure-by-Default Provisioning",
-    summary: "Every Mac enrolls on first boot with FileVault on and security baselines applied. No more imaging.",
-    description: "I replaced imaging with single-touch enrollment. Every Mac enrolls on first boot with FileVault on and security baselines applied, and setup went from 2–4 hours of IT time to under 20 minutes.",
-    tags: ["Jamf Pro", "Apple Business Manager", "macOS", "Entra ID", "Bash", "Setup Manager"],
-    group: "security",
-    metric: "hours → 20min",
-    metricLabel: "Provisioning time",
-  },
-  {
-    slug: "patch-automation",
-    title: "Patch Compliance",
-    summary: "Jamf App Catalog for third-party apps, and deadlines for macOS updates.",
-    description: "Third-party app patching through Jamf App Catalog, and the first year every Mac at Patagonia ran the same version of macOS.",
-    tags: ["Jamf Pro", "Jamf App Catalog", "macOS", "Patch management"],
-    group: "security",
-    metric: "Same macOS",
-    metricLabel: "Across every Mac",
-  },
-  {
-    slug: "content-caching",
-    title: "Content Caching",
-    summary: "A local cache at headquarters so a macOS update downloads once, not once per Mac.",
-    description: "Apple Content Caching at headquarters, so a macOS update downloads once instead of once per Mac.",
-    tags: ["Content Caching", "DNS/DHCP", "Apple", "Networking", "macOS Server"],
-    group: "other",
-    metric: "Local",
-    metricLabel: "macOS updates at HQ",
-  },
-  {
-    slug: "live-streaming",
-    title: "Live Streaming Infrastructure",
-    summary: "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams.",
-    description: "A multi-camera town hall stream built on OBS, ProPresenter, and Microsoft Teams, for hybrid town halls.",
-    tags: ["OBS Studio", "ProPresenter", "Microsoft Teams", "NDI", "A/V Hardware"],
-    group: "other",
-    metric: "Hybrid",
-    metricLabel: "Town halls",
-  },
-];
-
-export function caseStudy(slug: string): CaseStudy {
-  const found = caseStudies.find((study) => study.slug === slug);
-  if (!found) throw new Error(`Unknown case study: ${slug}`);
-  return found;
-}

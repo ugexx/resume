@@ -1,0 +1,11 @@
+---
+interface Props {
+  front?: boolean;
+}
+const { front = false } = Astro.props;
+---
+{front ? (
+  <div class="sc fr"><svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="w3" fill="var(--s3)" d="M0 566c67-15 133-15 200 0s133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0V640H0z" /></svg></div>
+) : (
+  <div class="sc"><svg viewBox="0 0 1280 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="890" cy="372" r="118" fill="var(--sun)" /><path class="w1" fill="var(--s1)" d="M0 402c67-15 133-15 200 0s133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0 133-15 200 0 133 15 200 0V640H0z" /><path class="wb" fill="var(--s2)" d="M-400 462c67-17 133-17 200 0s133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0 133 17 200 0 133-17 200 0V640H-400z" /></svg></div>
+)}

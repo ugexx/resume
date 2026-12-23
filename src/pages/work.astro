@@ -1,25 +1,73 @@
 ---
-import Base from "../layouts/Base.astro";
-import Nav from "../components/Nav.astro";
-import Hero from "../components/Hero.astro";
-import Facts from "../components/Facts.astro";
-import CareerNarrative from "../components/CareerNarrative.astro";
-import Experience from "../components/Experience.astro";
-import Skills from "../components/Skills.astro";
-import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
-import { profile } from "../data/site";
----
+import Page from "../layouts/Page.astro";
+import Slot from "../components/Slot.astro";
+import { contact, facts, profile, roles, skills } from "../data/site";
 
-<Base title={profile.title} description={profile.description}>
-  <Nav />
-  <main id="content">
-    <Hero />
-    <Facts />
-    <Experience />
-    <CareerNarrative />
-    <Skills />
-    <Contact />
-  </main>
-  <Footer />
-</Base>
+const [now, ...before] = roles;
+---
+<Page title={profile.title} description={profile.description}>
+  <h1 class="hd top" id="experience">Work</h1>
+  <section class="t dark now" id="current">
+    <Slot k="asset" />
+    <div>
+      <p class="when">{now.dates}</p>
+      <h2>{now.role}</h2>
+      <p class="co">{now.company}</p>
+      <p>{now.desc}</p>
+      <ul class="tags" aria-label="Tools">{now.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+  </section>
+  <ol class="t roles" id="before">
+    {before.map((role) => (
+      <li>
+        <p class="when">{role.dates}</p>
+        <div>
+          <h2>{role.role}</h2>
+          <p class="co">{role.company}</p>
+          <p>{role.desc}</p>
+          <ul class="tags" aria-label="Tools">{role.tags.map((tag) => <li>{tag}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <h2 class="hd" id="glance">At a glance</h2>
+  <dl class="glance">
+    {facts.map((fact, i) => (
+      <div class="t" id={`fact-${i}`}>
+        <dt>{fact.key}</dt>
+        <dd>{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <section class="t copy" id="about">
+    <Slot k="photo" />
+    <h2>How I got here</h2>
+    <p>I've worked in IT since 2016. I started on the help desk at <strong>Guitar Center</strong>, managing the Mac fleet across 280+ retail locations. I did hands-on support, fixed hardware, and ran Jamf Pro. When something broke there, a store couldn't open on time.</p>
+    <p>I joined <strong>Patagonia</strong> in 2018 as a Systems Analyst and moved up to System Administrator II, Platform Manager, and now Senior Platform Manager. Today I own macOS endpoint strategy, help run Jamf Pro for 500+ macOS and iOS devices, and run the live production setup.</p>
+    <p>Endpoint security is most of the job: least privilege, patch management, and Macs that are encrypted and hardened before anyone logs in. I still think about the person on the other end of the ticket, because for years I was the one who had to answer it.</p>
+  </section>
+  <section class="t copy" id="stack">
+    <h2>Stack</h2>
+    <dl>
+      {skills.map((skill) => (
+        <div>
+          <dt>{skill.cat}</dt>
+          <dd>{skill.items.join(", ")}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="t dark talk" id="contact">
+    <div>
+      <h2>Let's talk.</h2>
+      <p class="links">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </p>
+    </div>
+    <Slot k="dog" />
+  </section>
+</Page>

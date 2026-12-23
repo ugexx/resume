@@ -1,21 +1,14 @@
 ---
-import Base from "../layouts/Base.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
+import Page from "../layouts/Page.astro";
+import Slot from "../components/Slot.astro";
 ---
-
-<Base title="Page not found — Colton Fouch" description="This page doesn't exist." noindex>
-  <Nav />
-  <main id="content">
-    <section class="section">
-      <div class="container-x">
-        <h1>Page not found</h1>
-        <p class="lede">That page doesn't exist. It may have moved.</p>
-        <div class="actions">
-          <a href="/" class="link">Back to home</a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <Footer />
-</Base>
+<Page title="Page not found — Colton Fouch" description="This page doesn't exist." noindex>
+  <section class="t dark lead" id="lost">
+    <div>
+      <h1>Page not found</h1>
+      <p>That page doesn't exist. It may have moved.</p>
+      <p class="links"><a href="/">Back to home</a></p>
+    </div>
+    <Slot k="dog" />
+  </section>
+</Page>

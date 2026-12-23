@@ -24,6 +24,7 @@ The site is the record of one person's path, from Guitar Center helpdesk through
 
 - Astro 5, Tailwind 4, static output in `dist`. `site` is `https://coltonfouch.com`. Sitemap integration stays.
 - `/` is the personal sticker page. The professional record (experience, about, stack, contact) is at `/work/`. Every page uses the sticker design: `src/layouts/Page.astro`, `src/styles/stickers.css`, `src/styles/pages.css`. The case studies were retired in Dec 2026; `public/_redirects` sends `/case-studies/*` to `/work/`. Old `/#experience`-style links forward to `/work/`.
+- The mascot is Colton himself: `public/stickers/surf.webp` and `badge.webp`, listed in `art/pictures.json`.
 - Sticker artwork is a brand asset in `art/stickers.json`; its proportions and lettering are in `src/styles/sticker-art.css`. Page colors are the `--st-*` tokens.
 - `/` loads Ventura weather in the browser from `api.open-meteo.com` (no key, non-commercial, attribution link required in the footer). It is the only third-party host the CSP allows.
 - Hosting is Cloudflare Pages (project `coltonfouch`). `.github/workflows/deploy.yml` deploys `main` to production and same-repo PRs to noindex previews; it needs the `CLOUDFLARE_API_TOKEN` repo secret. Response headers live in `public/_headers`.

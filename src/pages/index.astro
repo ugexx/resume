@@ -22,7 +22,7 @@ import { contact } from "../data/site";
  <section class="t" id="hero">
   <Ocean />
   <div class="tx"><h1>Colton Fouch</h1><p>Dad first. Macs all week, 3D printing before bed. The stickers peel off, so go ahead.</p><nav class="links" aria-label="Main"><a href="/work/">See my work</a><a href={`mailto:${contact.email}`}>Say hi</a></nav></div>
-  <Slot k="dog" />
+  <Slot k="surf" />
   <Ocean front />
  </section>
  <section class="t" id="wx" aria-label="Weather in Ventura"><div class="slot" id="wslot" data-art="wsun"></div><div id="now"><div id="temp"></div><div><h2 id="wt">Ventura, California</h2><p id="wd">Checking the sky.</p></div></div><ul id="days"></ul></section>
@@ -32,7 +32,7 @@ import { contact } from "../data/site";
  <section class="t w2" id="run"><Slot k="bib" /><h2>Running</h2><p>New at it, and sticking with it.</p></section>
  <section class="t" id="print"><Slot k="print" /><h2>3D printing</h2><p>Organizers, ornaments and the odd repair.</p></section>
  <section class="t" id="lab"><Slot k="bot" /><h2>Home lab</h2><p>AI helpers I built and host myself.</p></section>
- <section class="t" id="lap" aria-label="My laptop lid"><div id="lid"><svg id="mark" viewBox="240 52 235 162" aria-hidden="true"><g fill="var(--st-mark)"><path d="M284 106C285 78 314 58 346 59C366 60 380 71 389 88C404 92 424 92 441 95C458 97 467 107 466 119C465 130 463 140 460 151C457 163 442 169 427 171C414 181 396 187 374 189C332 194 288 166 284 106Z"/><path d="M286 100C280 130 264 148 250 162C284 196 326 210 368 203L374 172Z"/></g><path fill="var(--st-mark-cut)" d="M296 90C306 74 330 72 343 86C351 96 349 116 342 132C337 143 331 153 324 158C317 162 311 157 307 148C299 130 288 108 296 90Z"/><circle cx="371" cy="105" r="6" fill="var(--st-mark-cut)"/><path fill="var(--st-mark-cut)" d="M441 92C458 94 470 105 468 119C466 129 456 131 449 127C446 117 434 110 434 101C434 96 437 92 441 92Z"/></svg><p>There’s room on my laptop. Add one.</p></div></section>
+ <section class="t" id="lap" aria-label="My laptop lid"><div id="lid"><svg id="mark" viewBox="30 4 146 194" aria-hidden="true"><g fill="var(--st-mark)"><path d="M42 80C34 40 60 14 102 14C138 8 170 32 164 80C158 72 155 64 152 55C128 60 98 57 78 45C68 58 52 64 42 80Z"/><path d="M46 122C46 168 74 192 103 192C132 192 160 168 160 122C153 133 146 139 133 138C122 129 112 130 103 135C94 130 84 129 73 138C60 139 53 133 46 122Z"/><path d="M40 86H94V97H112V86H166V98C166 100 164 102 162 102H44C42 102 40 100 40 98Z"/></g><g fill="none" stroke="var(--st-mark)" stroke-width="5"><path d="M46 100V107A21 19 0 0 0 88 107V100M118 100V107A21 19 0 0 0 160 107V100"/></g><path d="M86 152C97 159 109 159 120 152" fill="none" stroke="var(--st-mark-cut)" stroke-width="5" stroke-linecap="round"/></svg><p>There’s room on my laptop. Add one.</p></div></section>
  <section class="t" id="sheet"><h2>Take a few</h2><div id="grid"></div><button class="b" id="back">Put everything back</button></section>
  <PageFooter weather />
     </main>

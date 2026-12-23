@@ -6,8 +6,6 @@
 .fs .tx5 { font-stretch:100%;font-weight:600; }
 .fs .tx6 { font-stretch:118%;font-weight:800; }
 .fs .tx7 { font-stretch:125%;font-weight:900; }
-.slot[data-art="dog"] { aspect-ratio: 628 / 470; }
-.fs[data-art="dog"] .fw { --edge: 30.5; }
 .slot[data-art="asset"] { aspect-ratio: 230 / 124; }
 .fs[data-art="asset"] .fw { --edge: 16.2; }
 .slot[data-art="dad"] { aspect-ratio: 200 / 116; }
@@ -49,3 +47,5 @@
 .slot[data-art="print"] { aspect-ratio: 140 / 140; }
 .fs[data-art="print"] .fw { --edge: 10.4; }
 .slot[data-art="photo"] { aspect-ratio: 640 / 764; }
+.slot[data-art="surf"] { aspect-ratio: 902 / 1100; }
+.slot[data-art="badge"] { aspect-ratio: 430 / 461; }

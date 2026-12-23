@@ -48,14 +48,14 @@ html { scroll-behavior: smooth; }
 .talk { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); align-items: center; gap: 30px; padding: 36px 44px; --hi: var(--st-white); --a: var(--st-ink); }
 .talk h2 { font-size: clamp(38px, 5vw, 64px); letter-spacing: -0.04em; font-weight: 800; font-stretch: 116%; }
 .page .talk .links { margin-top: 20px; max-width: none; }
-.talk .slot { --sw: 100%; --a: 0deg; margin: 0; }
+.talk .slot { --sw: min(100%, 270px); --a: 4deg; margin: 0 20px 0 auto; }
 .links a { overflow-wrap: anywhere; }
 
 /* 404 */
 .lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 40px; align-items: center; padding: clamp(24px, 4vw, 52px); --hi: var(--st-white); }
 .lead h1 { font-size: clamp(36px, 5.4vw, 70px); line-height: 0.98; letter-spacing: -0.04em; margin: 10px 0 16px; text-wrap: balance; }
 .page .lead p { font-size: clamp(17px, 1.6vw, 20px); }
-.lead .slot { --sw: 100%; --a: -5deg; margin: auto; }
+.lead .slot { --sw: 100%; --a: 0deg; margin: auto; }
 .lead .links a { --a: var(--st-ink); }
 
 @media (max-width: 960px) {

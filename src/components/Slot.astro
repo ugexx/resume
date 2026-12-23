@@ -1,17 +1,16 @@
 ---
 import stickers from "../../art/stickers.json";
+import pictures from "../../art/pictures.json";
 interface Props {
-  k: keyof typeof stickers.art | "photo";
+  k: keyof typeof stickers.art | keyof typeof pictures;
 }
 const { k } = Astro.props;
-const art = k === "photo" ? null : stickers.art[k];
+const picture = k in pictures ? pictures[k as keyof typeof pictures] : null;
+const art = picture ? null : stickers.art[k as keyof typeof stickers.art];
 ---
 <div class="slot" data-k={k} data-art={k}>
   <span class="st" aria-hidden="true">
-    {art ? (
-      <svg class="fs" data-art={k} viewBox={art.box}><g class="fw" set:html={art.svg} /><g set:html={art.svg} /></svg>
-    ) : (
-      <img class="fs photo" src="/portrait.jpg" alt="" width="640" height="764" />
-    )}
+    {art && <svg class="fs" data-art={k} viewBox={art.box}><g class="fw" set:html={art.svg} /><g set:html={art.svg} /></svg>}
+    {picture && <img class:list={["fs", { photo: k === "photo" }]} src={picture.src} alt="" width={picture.w} height={picture.h} />}
   </span>
 </div>

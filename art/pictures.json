@@ -1,0 +1,20 @@
+{
+ "photo": {
+  "src": "/portrait.jpg",
+  "w": 640,
+  "h": 764,
+  "name": "Photo of Colton"
+ },
+ "surf": {
+  "src": "/stickers/surf.webp",
+  "w": 902,
+  "h": 1100,
+  "name": "Colton on a surfboard"
+ },
+ "badge": {
+  "src": "/stickers/badge.webp",
+  "w": 430,
+  "h": 461,
+  "name": "Colton"
+ }
+}

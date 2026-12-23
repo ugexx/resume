@@ -1,10 +1,11 @@
 // Peel-off stickers, shared by every page.
 import stickers from "../../art/stickers.json";
+import PIC from "../../art/pictures.json";
 export const ART = Object.fromEntries(Object.entries(stickers.art).map(([k, a]) => [k, [a.box, a.svg]]));
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const NAME={dog:'Black lab on a surfboard',asset:'IT asset tag',four:'4:00 in the morning',bib:'5K race bib',print:'3D printer',bot:'Robot',wsun:'Sun',wmoon:'Moon',wcloud:'Cloud',wpart:'Sun and cloud',wrain:'Rain cloud',wfog:'Fog',vta:'Ventura',still:'Be still',sun:'Sunrise',year:'2027',word:'Fouch',photo:'Photo of Colton'};
-let uid=0;export const box=k=>k==='photo'?[0,0,640,764]:ART[k][0].split(' ').map(Number),art=k=>k==='photo'?'<img class="fs photo" src="/portrait.jpg" alt="" width="640" height="764" draggable="false">':`<svg class="fs" data-art="${k}" viewBox="${ART[k][0]}" aria-hidden="true"><g class="fw">${ART[k][1]}</g><g>${ART[k][1]}</g></svg>`;
-function make(k,id){const b=document.createElement('button');b.className='st';b.type='button';b.dataset.k=k;b.dataset.id=id;b.setAttribute('aria-label',(NAME[k]||k)+' sticker. Drag it, or move it with the arrow keys.');b.innerHTML=art(k);return b}
+const NAME={asset:'IT asset tag',four:'4:00 in the morning',bib:'5K race bib',print:'3D printer',bot:'Robot',wsun:'Sun',wmoon:'Moon',wcloud:'Cloud',wpart:'Sun and cloud',wrain:'Rain cloud',wfog:'Fog',vta:'Ventura',still:'Be still',sun:'Sunrise',year:'2027',word:'Fouch'};
+let uid=0;export const box=k=>PIC[k]?[0,0,PIC[k].w,PIC[k].h]:ART[k][0].split(' ').map(Number),art=k=>PIC[k]?`<img class="fs${k==='photo'?' photo':''}" src="${PIC[k].src}" alt="" width="${PIC[k].w}" height="${PIC[k].h}" draggable="false">`:`<svg class="fs" data-art="${k}" viewBox="${ART[k][0]}" aria-hidden="true"><g class="fw">${ART[k][1]}</g><g>${ART[k][1]}</g></svg>`;
+function make(k,id){const b=document.createElement('button');b.className='st';b.type='button';b.dataset.k=k;b.dataset.id=id;b.setAttribute('aria-label',(PIC[k]?.name||NAME[k]||k)+' sticker. Drag it, or move it with the arrow keys.');b.innerHTML=art(k);return b}
 /* saved places: id -> {k,t,x,y,w,a,c}, x and y as a share of the tile they sit on */
 /* each page remembers its own */
 const KEY='cf-stickers'+location.pathname.replace(/\/+$/,'').replaceAll('/','-');let put={};try{put=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
@@ -16,7 +17,7 @@ export function build(x){if(x)extras=x;for(const id in put)if(!document.getEleme
  if(extras.sheet){$('#grid').innerHTML='';extras.sheet().forEach(k=>{const s=document.createElement('div');s.className='slot';ratio(s,k);s.append(make(k,'sheet'));$('#grid').append(s)})}
  $$('.slot[data-k]').forEach(s=>{const k=s.dataset.k,id=s.id=='wslot'?'h-wx':'h-'+k,el=make(k,id);ratio(s,k);s.append(el);if(put[id]){s.classList.add('gone');seat(el,put[id])}});
  extras.preset?.().forEach(({id,...p})=>seat(make(p.k,id),put[id]||p));
- Object.entries(put).forEach(([id,p])=>{if(p.c&&ART[p.k])seat(make(p.k,id),p)})}
+ Object.entries(put).forEach(([id,p])=>{if(p.c&&(ART[p.k]||PIC[p.k]))seat(make(p.k,id),p)})}
 const mid=el=>{const r=el.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2,w:el.offsetWidth}};
 function stick(el,c,a){const m=$('#m').getBoundingClientRect(),x=Math.max(30,Math.min(innerWidth-30,c.x)),y=Math.max(m.top+20,Math.min(m.bottom-40,c.y));let t,bd=1e9;
  $$('.t[id]').forEach(e=>{const r=e.getBoundingClientRect(),d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));if(d<bd){bd=d;t=e}});

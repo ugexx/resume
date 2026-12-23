@@ -1,0 +1,50 @@
+/* Generated with art/stickers.json: lettering, proportions and die-cut edge per sticker. */
+.fs .tx1 { font-stretch:112%;font-weight:700; }
+.fs .tx2 { font-weight:600; }
+.fs .tx3 { font-stretch:115%;font-weight:800; }
+.fs .tx4 { font-stretch:120%;font-weight:800; }
+.fs .tx5 { font-stretch:100%;font-weight:600; }
+.fs .tx6 { font-stretch:118%;font-weight:800; }
+.fs .tx7 { font-stretch:125%;font-weight:900; }
+.slot[data-art="dog"] { aspect-ratio: 628 / 470; }
+.fs[data-art="dog"] .fw { --edge: 30.5; }
+.slot[data-art="asset"] { aspect-ratio: 230 / 124; }
+.fs[data-art="asset"] .fw { --edge: 16.2; }
+.slot[data-art="dad"] { aspect-ratio: 200 / 116; }
+.fs[data-art="dad"] .fw { --edge: 14.9; }
+.slot[data-art="four"] { aspect-ratio: 210 / 104; }
+.fs[data-art="four"] .fw { --edge: 15.6; }
+.slot[data-art="bib"] { aspect-ratio: 180 / 140; }
+.fs[data-art="bib"] .fw { --edge: 13.4; }
+.slot[data-art="bot"] { aspect-ratio: 120 / 120; }
+.fs[data-art="bot"] .fw { --edge: 8.9; }
+.slot[data-art="hello"] { aspect-ratio: 190 / 90; }
+.fs[data-art="hello"] .fw { --edge: 14.1; }
+.slot[data-art="still"] { aspect-ratio: 180 / 76; }
+.fs[data-art="still"] .fw { --edge: 13.4; }
+.slot[data-art="sun"] { aspect-ratio: 120 / 120; }
+.fs[data-art="sun"] .fw { --edge: 8.9; }
+.slot[data-art="star"] { aspect-ratio: 120 / 120; }
+.fs[data-art="star"] .fw { --edge: 8.9; }
+.slot[data-art="year"] { aspect-ratio: 120 / 120; }
+.fs[data-art="year"] .fw { --edge: 8.9; }
+.slot[data-art="live"] { aspect-ratio: 150 / 66; }
+.fs[data-art="live"] .fw { --edge: 11.1; }
+.slot[data-art="wsun"] { aspect-ratio: 120 / 120; }
+.fs[data-art="wsun"] .fw { --edge: 8.9; }
+.slot[data-art="wmoon"] { aspect-ratio: 120 / 120; }
+.fs[data-art="wmoon"] .fw { --edge: 8.9; }
+.slot[data-art="wcloud"] { aspect-ratio: 120 / 120; }
+.fs[data-art="wcloud"] .fw { --edge: 8.9; }
+.slot[data-art="wpart"] { aspect-ratio: 120 / 120; }
+.fs[data-art="wpart"] .fw { --edge: 8.9; }
+.slot[data-art="wrain"] { aspect-ratio: 120 / 120; }
+.fs[data-art="wrain"] .fw { --edge: 8.9; }
+.slot[data-art="wfog"] { aspect-ratio: 120 / 120; }
+.fs[data-art="wfog"] .fw { --edge: 8.9; }
+.slot[data-art="word"] { aspect-ratio: 200 / 64; }
+.fs[data-art="word"] .fw { --edge: 14.9; }
+.slot[data-art="vta"] { aspect-ratio: 210 / 84; }
+.fs[data-art="vta"] .fw { --edge: 15.6; }
+.slot[data-art="print"] { aspect-ratio: 140 / 140; }
+.fs[data-art="print"] .fw { --edge: 10.4; }

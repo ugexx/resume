@@ -12,9 +12,9 @@ export const profile = {
 } as const;
 
 export const nav = [
-  { href: "/#experience", id: "experience", label: "Experience" },
-  { href: "/#about", id: "about", label: "About" },
-  { href: "/#contact", id: "contact", label: "Contact" },
+  { href: "/work/#experience", id: "experience", label: "Experience" },
+  { href: "/work/#about", id: "about", label: "About" },
+  { href: "/work/#contact", id: "contact", label: "Contact" },
 ] as const;
 
 export const facts = [

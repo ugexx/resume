@@ -1,0 +1,11 @@
+---
+import stickers from "../../art/stickers.json";
+interface Props {
+  k: keyof typeof stickers.art;
+}
+const { k } = Astro.props;
+const { box, svg } = stickers.art[k];
+---
+<div class="slot" data-k={k} data-art={k}>
+  <span class="st" aria-hidden="true"><svg class="fs" data-art={k} viewBox={box}><g class="fw" set:html={svg} /><g set:html={svg} /></svg></span>
+</div>

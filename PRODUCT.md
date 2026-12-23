@@ -23,7 +23,9 @@ The site is the record of one person's path, from Guitar Center helpdesk through
 ## Capabilities and Constraints
 
 - Astro 5, Tailwind 4, static output in `dist`. `site` is `https://coltonfouch.com`. Sitemap integration stays.
-- Routes stay `/` and `/case-studies/{zero-touch,platform-sso,live-streaming,patch-automation,content-caching}`.
+- `/` is the personal sticker page. The professional record (experience, about, stack, contact) is at `/work/`. Case studies stay at `/case-studies/{zero-touch,platform-sso,live-streaming,patch-automation,content-caching}`. Old `/#experience`-style links forward to `/work/`.
+- Sticker artwork is a brand asset in `art/stickers.json`; its proportions and lettering are in `src/styles/sticker-art.css`. Page colors are the `--st-*` tokens.
+- `/` loads Ventura weather in the browser from `api.open-meteo.com` (no key, non-commercial, attribution link required in the footer). It is the only third-party host the CSP allows.
 - Hosting is Cloudflare Pages (project `coltonfouch`). `.github/workflows/deploy.yml` deploys `main` to production and same-repo PRs to noindex previews; it needs the `CLOUDFLARE_API_TOKEN` repo secret. Response headers live in `public/_headers`.
 - `npm ci && npm run build` must succeed on Node 22.
 - Factual copy, metrics, roles, and the email stay. No new claims or metrics.

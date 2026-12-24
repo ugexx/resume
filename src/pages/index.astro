@@ -2,22 +2,30 @@
 import Page from "../layouts/Page.astro";
 import Sky from "../components/Sky.astro";
 import Songs from "../components/Songs.astro";
-import { contact, life, work } from "../data/site";
+import { contact, hobbies, work } from "../data/site";
 ---
 <Page
   title="Colton Fouch"
-  description="A dad in Ventura who looks after 500+ Macs at Patagonia, and 3D prints things before bed."
+  description="A dad in Ventura who looks after 500+ Macs at Patagonia, and is a tech nerd."
 >
   <header class="top">Colton Fouch</header>
   <main id="main">
     <div class="intro">
       <img src="/portrait.jpg" alt="Colton in a black cap, with a full red beard" width="640" height="764" fetchpriority="high" />
-      <h1>I’m Colton, a dad in Ventura. I look after 500+ Macs at Patagonia, and 3D print things before bed.</h1>
+      <h1>I’m Colton, a dad in Ventura. I look after 500+ Macs at Patagonia, and I’m a tech nerd.</h1>
     </div>
 
-    <dl class="life">
-      {life.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
-    </dl>
+    <section class="dad">
+      <h2>I’m a dad</h2>
+      <p>Everything else gets scheduled around this.</p>
+    </section>
+
+    <section class="hobbies">
+      <h2>Hobbies</h2>
+      <dl>
+        {hobbies.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </section>
 
     <section class="work" id="work">
       <h2>Work</h2>

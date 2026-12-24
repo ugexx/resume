@@ -3,9 +3,7 @@ export const contact = {
   linkedin: "https://linkedin.com/in/coltonfouch",
 } as const;
 
-/** The first one leads the list. */
-export const life = [
-  { name: "Dad", text: "Everything else gets scheduled around this." },
+export const hobbies = [
   { name: "Mornings", text: "15 to 30 quiet minutes in the Bible before the house is up." },
   { name: "Running", text: "New at it, and sticking with it." },
   { name: "3D printing", text: "Organizers, ornaments and the odd repair." },
@@ -13,7 +11,7 @@ export const life = [
 ] as const;
 
 export const work = {
-  summary: "I moved 500+ Macs to Touch ID sign-in, and cut new Mac setup from hours to under 20 minutes.",
+  summary: "I moved 500+ Macs to Platform SSO, and cut Mac setup from hours to under 20 minutes.",
   roles: [
     { role: "Senior Platform Manager", company: "Patagonia", years: "2026 to now" },
     { role: "Platform Manager", company: "Patagonia", years: "2023 to 2026" },

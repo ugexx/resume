@@ -1,10 +1,11 @@
 ---
-import { songs } from "../data/site";
+/* songs.json is rewritten by .github/workflows/songs.yml. "live" turns true once it holds real plays. */
+import { live, songs } from "../data/songs.json";
 import { record, length } from "../lib/record.js";
 ---
 <section aria-labelledby="songs-title">
   <h2 id="songs-title">Playing lately</h2>
-  <p class="note" id="songs-note">Four songs I’ve had on lately, one dot for every second.</p>
+  <p class="note">{live ? "The last four songs I played" : "Four songs I’ve had on lately"}, one dot for every second.</p>
   <ul id="songs">
     {songs.map((song) => {
       const { dots, minutes } = record(song.ms);
@@ -25,6 +26,3 @@ import { record, length } from "../lib/record.js";
     })}
   </ul>
 </section>
-<script>
-  import "../scripts/songs.js";
-</script>

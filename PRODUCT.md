@@ -25,7 +25,7 @@ The site is the record of one person's path, from Guitar Center helpdesk through
 - Astro 5, static output in `dist`. `site` is `https://coltonfouch.com`. Sitemap integration stays.
 - One white page, `src/pages/index.astro`, about Colton as a person: who he is, what he does with his days, a short work list, songs and Ventura's weather. Copy is in `src/data/site.ts`. The work page was retired in Dec 2026; `public/_redirects` sends `/work/` and `/case-studies/*` to `/#work`.
 - Weather (`src/components/Sky.astro`, `src/scripts/sky.js`): the browser asks `api.open-meteo.com` (no key, non-commercial, attribution link required beside the forecast). Sunrise and sunset are worked out in the page. Dragging the sun shows the forecast for that hour of today.
-- Songs (`src/components/Songs.astro`, `functions/api/`): the last four played, refreshed at most every two hours. Setup is in `docs/spotify.md`. Every song links back to Spotify, and covers are shown whole, with nothing on top of them.
+- Songs (`src/components/Songs.astro`, `src/data/songs.json`): the last four played. `.github/workflows/songs.yml` asks Spotify every three hours, commits the file when it changes and redeploys. Setup is in `docs/spotify.md`. Every song links back to Spotify, and covers are shown whole, with nothing on top of them.
 - The CSP allows two third-party hosts: `api.open-meteo.com` for weather and `i.scdn.co` for album covers.
 - Hosting is Cloudflare Pages (project `coltonfouch`). `.github/workflows/deploy.yml` deploys `main` to production and same-repo PRs to noindex previews; it needs the `CLOUDFLARE_API_TOKEN` repo secret. Response headers live in `public/_headers`.
 - `npm ci && npm run build` must succeed on Node 22.

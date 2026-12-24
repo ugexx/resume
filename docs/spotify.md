@@ -1,24 +1,26 @@
 # Playing lately
 
-The page asks `/api/songs` for the last four different songs played. That function asks Spotify at most once every two hours, saves the answer in Cloudflare KV, and keeps showing the last four it had if Spotify doesn't answer. Until Spotify is connected, the page shows the songs in `src/data/site.ts`.
+Every three hours, `.github/workflows/songs.yml` asks Spotify for the last four different songs played. When they've changed, it saves them to `src/data/songs.json` and redeploys the site. If Spotify doesn't answer, the site keeps the songs it had.
 
-Keys live only in Cloudflare. Never commit them or paste them anywhere else.
+The keys live only in this repo's GitHub secrets. Never commit them or paste them anywhere else.
 
-## Set it up (once, after this is live)
+## Set it up (once)
 
-1. **Spotify.** At https://developer.spotify.com/dashboard, create an app. Redirect URI, exactly: `https://coltonfouch.com/api/spotify/callback`. Pick Web API. Open its settings for the Client ID and Client secret.
-2. **Cloudflare storage.** Under Storage & databases, open Workers KV and create a namespace called `coltonfouch-songs`.
-3. **Cloudflare project.** Under Workers & Pages, open `coltonfouch`, then Settings, with Production selected:
-   - Bindings: add a KV namespace. Variable name `SONGS`, namespace `coltonfouch-songs`.
-   - Variables and Secrets: add `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`. Encrypt both.
-4. **Redeploy**, so the site picks those up: in GitHub, Actions, "Deploy to Cloudflare Pages", Run workflow on `main`.
-5. **Connect.** Open https://coltonfouch.com/api/spotify/connect right away and sign in. It answers with the songs that are now on the site. The first account to connect is the only one that can connect again.
+1. At https://developer.spotify.com/dashboard, create an app. Redirect URI, exactly: `http://127.0.0.1:8888/callback`. Pick Web API. Keep its settings open for the Client ID and Client secret.
+2. On your Mac, with Node and the GitHub CLI (`brew install node gh`, then `gh auth login`):
+
+   ```sh
+   gh repo clone ugexx/resume
+   cd resume
+   npm run spotify
+   ```
+
+It asks for the two keys, opens Spotify to sign in, saves everything as GitHub secrets and starts the first update.
 
 ## About every six months
 
-Spotify ends the sign-in after 180 days. The site keeps showing the last four songs it had. Open https://coltonfouch.com/api/spotify/connect to sign in again.
+Spotify ends the sign-in after 180 days. The site keeps its songs, and an issue called "Sign in to Spotify again" opens here, which emails you. Run `npm run spotify` again, then close the issue. The same thing happens in the rare case that Spotify replaces the key early.
 
-## If something is off
+## Update right now
 
-- "Spotify isn't set up yet": a key or the `SONGS` binding is missing, or the site wasn't redeployed after adding them.
-- "Connected to a different Spotify account": delete the `owner` key in the KV namespace, then connect again.
+In GitHub: Actions, "Update songs", Run workflow.

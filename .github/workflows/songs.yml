@@ -1,0 +1,56 @@
+name: Update songs
+
+# Every three hours: ask Spotify for the last four songs played. When they've
+# changed, commit them and redeploy. GitHub may start a run a little late.
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit src/data/songs.json
+  actions: write # start the deploy: a push made here doesn't start one by itself
+  issues: write # say when the Spotify sign-in has ended
+
+concurrency:
+  group: songs
+
+jobs:
+  songs:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Ask Spotify
+        id: ask
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: node scripts/songs.mjs
+
+      - name: Save and redeploy
+        run: |
+          if git diff --quiet -- src/data/songs.json; then echo "Same songs as before."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Update songs" -- src/data/songs.json
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          gh workflow run deploy.yml --ref main
+
+      - name: Say when the sign-in has ended
+        if: steps.ask.outputs.expired == 'true'
+        run: |
+          title="Sign in to Spotify again"
+          if [ "$(gh issue list --state open --json title --jq "map(select(.title == \"$title\")) | length")" = "0" ]; then
+            gh issue create --title "$title" --body "Spotify ends the sign-in about every six months. The site is still showing the last songs it had. Run \`npm run spotify\` in this repo, then close this issue."
+          fi

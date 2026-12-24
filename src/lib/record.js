@@ -1,5 +1,5 @@
 /* A song as a record: one dot for every second, spiraling out from the label, with a bigger dot
-   on each minute. Five minutes reaches the rim. Used by the page at build time and in the browser. */
+   on each minute. Five minutes reaches the rim. */
 const TURN = Math.PI * (3 - Math.sqrt(5));
 
 export function record(ms) {

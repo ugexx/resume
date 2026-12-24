@@ -1,0 +1,37 @@
+{
+  "live": false,
+  "songs": [
+    {
+      "title": "Are you holding on?",
+      "artist": "Memphis LK",
+      "album": "Are you holding on?",
+      "ms": 199390,
+      "url": "https://open.spotify.com/track/7tGD9cSJDw687rsBENBYdx",
+      "cover": "https://i.scdn.co/image/ab67616d00001e025ef1988a8571485679e77389"
+    },
+    {
+      "title": "In My Room",
+      "artist": "Julia Wolf",
+      "album": "PRESSURE",
+      "ms": 163874,
+      "url": "https://open.spotify.com/track/2Ui2JtVjnbHZuExldryCOA",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02a89fdceada45b52f0de8601c"
+    },
+    {
+      "title": "Oxygen",
+      "artist": "Kings Kaleidoscope",
+      "album": "Zeal",
+      "ms": 265625,
+      "url": "https://open.spotify.com/track/5GkXehgbVpoEPCnVf840be",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02d1bef8f3c4606f191b9aa080"
+    },
+    {
+      "title": "!BAD SENSORY!",
+      "artist": "Primrose",
+      "album": "!BAD SENSORY!",
+      "ms": 240239,
+      "url": "https://open.spotify.com/track/7i4exCE8i1zonnFIEJwcQd",
+      "cover": "https://i.scdn.co/image/ab67616d00001e02fdd84cf3c3cc7821d06fdb58"
+    }
+  ]
+}

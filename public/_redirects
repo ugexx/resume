@@ -1,2 +1,4 @@
-# Case studies were retired in Dec 2026.
-/case-studies/* /work/ 301
+# One page since Dec 2026. 302, so a later redesign can bring these back.
+/work /#work 302
+/work/* /#work 302
+/case-studies/* /#work 302

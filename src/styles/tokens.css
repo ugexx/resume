@@ -199,22 +199,46 @@
 }
 @media (prefers-reduced-motion: reduce) { :root { --fx-dur-fast: 0ms; --fx-dur: 0ms; --fx-dur-slow: 0ms; } }
 
-/* The painted film. One palette: violet shadow, golden light. The -rgb twins are the same colors, for see-through shades. */
+/* The plain page. White, ink and one blue. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/fonts/schibsted-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 :root {
-  --film-ink: #1d1230;
-  --film-ink-rgb: 29 18 48;
-  --film-dusk: #2b1c42;
-  --film-dusk-rgb: 43 28 66;
-  --film-violet: #3a205a;
-  --film-violet-rgb: 58 32 90;
-  --film-haze: #6a5a96;
-  --film-haze-rgb: 106 90 150;
-  --film-black: #0d0714;
-  --film-black-rgb: 13 7 20;
-  --film-paper: #fff1da;
-  --film-paper-rgb: 255 241 218;
-  --film-white: #ffffff;
-  --film-white-rgb: 255 255 255;
-  --film-gold: #ffbf6b;
-  --film-gold-rgb: 255 191 107;
+  --paper: #ffffff;
+  --ink: #0f1720;
+  --muted: #46525f;
+  --line: #d5dce3;
+  --link: #0b57d0;
+  --shadow: #0f172038;
+
+  /* Album sleeves (shown while a cover loads) and the four records: disc, dots, minute dots */
+  --sleeve-1: #dbe7fb; --disc-1: #0b57d0; --dot-1: #cfe1ff; --minute-1: #ffffff;
+  --sleeve-2: #ffe0d6; --disc-2: #ff6a45; --dot-2: #5a1a08; --minute-2: #2b0a02;
+  --sleeve-3: #d6eee3; --disc-3: #0d4f3f; --dot-3: #a8e6c8; --minute-3: #ffffff;
+  --sleeve-4: #ffefc7; --disc-4: #ffc43a; --dot-4: #6b4600; --minute-4: #331f00;
+
+  /* Ventura at five heights of the sun. src/scripts/sky.js blends between them.
+     Order: sky, low sky, glow at the horizon, islands, sea, pier, sun or moon. */
+  --sky-night: #0f1b3a #142348 #1a2c57 #22355f #0a1430 #050b1e #f1eddc;
+  --sky-dusk: #3f3a78 #6a4b86 #b0607f #3a2f63 #1f2656 #0f1436 #f1eddc;
+  --sky-sunset: #f59a72 #ffb27c #ffd09a #a85a63 #35557f #1c2347 #fff3cf;
+  --sky-low: #9fd0ee #c3dfec #f7e3c0 #7f9fb8 #2f7aa8 #143a57 #fff6da;
+  --sky-noon: #83c5f0 #a5d5f3 #cbe7f7 #6d9dbf #1f73a6 #0f3d5e #fffbea;
+  --sky-ink-day: #0b1c2c;
+  --sky-ink-night: #ffffff;
+  /* What the card shows before the script runs: early afternoon */
+  --sky-1: #9fd0ee; --sky-2: #c3dfec; --sky-3: #f7e3c0; --sky-4: #7f9fb8; --sky-5: #2f7aa8; --sky-6: #143a57; --sky-7: #fff6da;
 }

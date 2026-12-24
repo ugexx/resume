@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "node scripts/check-hex.mjs && astro build",
     "check:hex": "node scripts/check-hex.mjs",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "spotify": "node scripts/spotify-login.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.0",

@@ -24,3 +24,6 @@ Thumbs.db
 
 # Local design skill. Not part of the site.
 .cursor/
+
+# Cloudflare local server
+.wrangler/

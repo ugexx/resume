@@ -1,0 +1,28 @@
+---
+/* songs.json is rewritten by .github/workflows/songs.yml. "live" turns true once it holds real plays. */
+import { live, songs } from "../data/songs.json";
+import { record, length } from "../lib/record.js";
+---
+<section aria-labelledby="songs-title">
+  <h2 id="songs-title">Playing lately</h2>
+  <p class="note">{live ? "The last four songs I played" : "Four songs I’ve had on lately"}, one dot for every second.</p>
+  <ul id="songs">
+    {songs.map((song) => {
+      const { dots, minutes } = record(song.ms);
+      return (
+        <li>
+          <a href={song.url}>
+            <span class="sleeve">
+              <svg aria-hidden="true" viewBox="0 0 256 256"><circle class="disc" cx="128" cy="128" r="128" /><path class="dots" d={dots} /><path class="minutes" d={minutes} /><circle class="hole" cx="128" cy="128" r="5" /></svg>
+              <img src={song.cover} alt={`Album cover: ${song.album}`} width="300" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+            </span>
+            <b>{song.title}</b>
+            <span class="artist">{song.artist}</span>
+            <span class="length">{length(song.ms)}</span>
+            <span class="listen">Listen on Spotify</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</section>

@@ -67,7 +67,7 @@ components:
 
 ## Overview
 
-**Superseded in Dec 2026.** Every page is now a painted film: violet shadow, golden light, one palette (`--film-*` tokens), Archivo set wide and heavy for titles, Inter for reading. Text sits over a violet shade at the lower left, or on the right when the shot's subject is on the left. The notes below describe the earlier FOUCH Studio look and are kept for reference.
+**Superseded in Dec 2026.** The site is one plain white page: Schibsted Grotesk, ink text, one blue for links, hairlines between sections. Color lives in two places only, the four records and the Ventura card. Tokens are under "The plain page" in `src/styles/tokens.css`. Nothing moves until someone touches it. The notes below describe the earlier FOUCH Studio look and are kept for reference.
 
 **Creative North Star: "Studio supply sheet."**
 

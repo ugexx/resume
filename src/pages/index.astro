@@ -1,60 +1,37 @@
 ---
-import Film from "../layouts/Film.astro";
-import { contact, songs, songsAsOf } from "../data/site";
+import Page from "../layouts/Page.astro";
+import Sky from "../components/Sky.astro";
+import Songs from "../components/Songs.astro";
+import { contact, life, work } from "../data/site";
 ---
-<Film
-  film="home"
+<Page
   title="Colton Fouch"
-  description="Dad first. Macs all week, 3D printing before bed. Colton Fouch looks after 500+ Macs at Patagonia in Ventura, CA."
+  description="A dad in Ventura who looks after 500+ Macs at Patagonia, and 3D prints things before bed."
 >
-  <main id="m">
-    <section class="s" id="top" data-shot>
+  <header class="top">Colton Fouch</header>
+  <main id="main">
+    <div class="intro">
+      <img src="/portrait.jpg" alt="Colton in a black cap, with a full red beard" width="640" height="764" fetchpriority="high" />
+      <h1>I’m Colton, a dad in Ventura. I look after 500+ Macs at Patagonia, and 3D print things before bed.</h1>
+    </div>
+
+    <dl class="life">
+      {life.map(({ name, text }) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+    </dl>
+
+    <section class="work" id="work">
+      <h2>Work</h2>
       <div>
-        <h1>Colton<br />Fouch</h1>
-        <div class="lead">
-          <p>Dad first. Macs all week, 3D printing before bed.</p>
-          <nav class="go" aria-label="Main">
-            <a class="b m" href="/work/">See my work</a>
-            <button class="b snd" type="button" aria-pressed="false">Play music</button>
-            <button class="b" id="again" type="button">Replay intro</button>
-          </nav>
-        </div>
+        <p class="sum">{work.summary}</p>
+        <ul>{work.roles.map(({ role, company, years }) => <li><span><b>{role}</b>, {company}</span><span class="years">{years}</span></li>)}</ul>
+        <p><a href={contact.linkedin}>More on LinkedIn</a></p>
       </div>
     </section>
 
-    <section class="s" id="wx" data-shot>
-      <div>
-        <h2 id="wt">Ventura, California</h2>
-        <div class="now"><span class="big" id="temp"></span><p id="wd">Checking the sky.</p></div>
-        <ul id="days" aria-label="Next five days"></ul>
-        <small>Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></small>
-      </div>
-    </section>
-
-    <section class="s" id="work" data-shot><div><h2>Most of my job is security.</h2><p>I look after 500+ Macs at Patagonia: patching, hardening and least privilege.</p></div></section>
-    <section class="s" id="family" data-shot><div><h2>Dad</h2><p>Everything else gets scheduled around this.</p></div></section>
-    <section class="s r up" id="faith" data-shot><div><h2>Mornings</h2><p>15 to 30 quiet minutes in the Bible before the house is up.</p></div></section>
-    <section class="s r" id="run" data-shot><div><h2>Running</h2><p>New at it, and sticking with it.</p></div></section>
-    <section class="s" id="print" data-shot><div><h2>3D printing</h2><p>Organizers, ornaments and the odd repair.</p></div></section>
-    <section class="s" id="lab" data-shot><div><h2>Home lab</h2><p>AI helpers I built and host myself.</p></div></section>
-
-    <section class="s r" id="mu" data-shot>
-      <div>
-        <h2>What I’ve been playing</h2>
-        <ol>{songs.map((song) => <li><a href={song.url} target="_blank" rel="noopener">{song.title}<span>{song.artist}</span></a></li>)}</ol>
-        <small>From my recent plays on Spotify, {songsAsOf}</small>
-      </div>
-    </section>
-
-    <section class="s" id="end" data-shot>
-      <div>
-        <h2>Say hi</h2>
-        <p><a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
-        <small>&copy; {new Date().getFullYear()} Colton Fouch</small>
-      </div>
-    </section>
+    <div class="now">
+      <Songs />
+      <Sky />
+    </div>
   </main>
-  <script>
-    import "../scripts/weather.js";
-  </script>
-</Film>
+  <footer id="contact"><a href={`mailto:${contact.email}`}>{contact.email}</a> or <a href={contact.linkedin}>LinkedIn</a></footer>
+</Page>

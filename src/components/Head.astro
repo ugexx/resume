@@ -1,14 +1,12 @@
 ---
-import artUrl from "../../art/film/art.webp?url";
-
 export interface Props {
   title: string;
   description: string;
   image?: string;
   noindex?: boolean;
 }
-const { title, description, image = "/og.jpg", noindex = false } = Astro.props;
-const themeColor = "rgb(43 28 66)";
+const { title, description, image = "/share.jpg", noindex = false } = Astro.props;
+const themeColor = "rgb(255 255 255)";
 const siteUrl = "https://coltonfouch.com";
 const imageUrl = new URL(image, siteUrl).href;
 ---
@@ -16,10 +14,7 @@ const imageUrl = new URL(image, siteUrl).href;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content={themeColor} />
-  <script is:inline src="/film-init.js"></script>
-  <link rel="preload" href={artUrl} as="image" type="image/webp" fetchpriority="high" />
-  <link rel="preload" href="/fonts/archivo-latin-standard.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="icon" href="/favicon.ico" sizes="any" />

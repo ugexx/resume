@@ -1,0 +1,120 @@
+/* The whole site: one white page. Colors come from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 20px/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+b { font-weight: 600; }
+a { color: var(--link); text-underline-offset: 0.14em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+
+.page { max-width: 1160px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px); }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 10px 16px; background: var(--paper); }
+.skip:focus { top: 12px; }
+.top { padding: 32px 0; font-size: 18px; font-weight: 700; }
+.top a { color: inherit; text-decoration: none; }
+h1 { font-size: clamp(38px, 4.9vw, 68px); line-height: 1.06; font-weight: 600; letter-spacing: -0.035em; text-wrap: balance; }
+h2 { font-size: 34px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+#work, .now { border-top: 1px solid var(--line); padding: 56px 0 96px; }
+#work { scroll-margin-top: 8px; }
+
+/* Who he is */
+.intro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 40px 72px; padding: 40px 0 96px; }
+.intro img { flex: 1 1 340px; width: 100%; max-width: 460px; min-width: 0; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 18px; }
+.intro h1 { flex: 1.35 1 440px; min-width: 0; }
+.life { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 44px 40px; padding-bottom: 100px; }
+.life div:first-child { grid-column: 1 / -1; }
+dt { font-size: 28px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+dd { margin-top: 8px; max-width: 34ch; line-height: 1.4; color: var(--muted); text-wrap: balance; }
+.life div:first-child dt { font-size: clamp(40px, 3.6vw, 52px); }
+.life div:first-child dd { font-size: 22px; }
+
+/* Work */
+.work { display: flex; flex-wrap: wrap; gap: 24px 64px; }
+.work h2 { flex: 1 1 220px; }
+.work > div { flex: 3 1 540px; min-width: 0; }
+.sum { max-width: 34ch; margin-bottom: 28px; font-size: 24px; line-height: 1.4; text-wrap: pretty; }
+.work ul { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+.work li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
+.years { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Songs, and the weather as tall as they are */
+.now { display: flex; flex-wrap: wrap; gap: 56px 64px; }
+.now > section:first-child { flex: 2 1 520px; min-width: 0; }
+.note { margin: 10px 0 32px; font-size: 18px; color: var(--muted); }
+#songs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 32px; }
+#songs a { display: flex; flex-direction: column; gap: 4px; color: var(--ink); text-decoration: none; font-size: 18px; }
+#songs b { font-size: 20px; line-height: 1.25; overflow-wrap: anywhere; }
+.artist, .length { color: var(--muted); }
+.listen { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+/* A square cover, whole and uncovered, with the record coming out from behind it */
+.sleeve { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 12px; }
+.sleeve svg { position: absolute; right: 0; top: 0; height: 100%; fill: none; stroke-linecap: round; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sleeve img { position: absolute; left: 0; top: 0; width: 75%; height: 100%; border-radius: 4px; box-shadow: 3px 0 10px var(--shadow); font-size: 16px; line-height: 1.3; color: var(--muted); }
+#songs a:hover svg, #songs a:focus-visible svg { transform: translateX(7%) rotate(70deg); }
+.disc { fill: var(--disc); }
+.dots { stroke: var(--dot); stroke-width: 5; }
+.minutes { stroke: var(--minute); stroke-width: 11; }
+.hole { fill: var(--paper); }
+#songs li:nth-child(1) { --sleeve: var(--sleeve-1); --disc: var(--disc-1); --dot: var(--dot-1); --minute: var(--minute-1); }
+#songs li:nth-child(2) { --sleeve: var(--sleeve-2); --disc: var(--disc-2); --dot: var(--dot-2); --minute: var(--minute-2); }
+#songs li:nth-child(3) { --sleeve: var(--sleeve-3); --disc: var(--disc-3); --dot: var(--dot-3); --minute: var(--minute-3); }
+#songs li:nth-child(4) { --sleeve: var(--sleeve-4); --disc: var(--disc-4); --dot: var(--dot-4); --minute: var(--minute-4); }
+.sleeve img { background: var(--sleeve); }
+
+/* Ventura. The horizon is a third of the way up; the sun's room runs from there to just under the words. */
+#sky { --x: 0.72; --y: 0.6; --shine: 0.85; --sky-ink: var(--sky-ink-day); --sun-x: calc(52px + var(--x) * (100% - 104px));
+  position: relative; flex: 1 1 280px; min-width: 0; min-height: 600px; overflow: hidden; border-radius: 18px; background: var(--sky-1); color: var(--sky-ink); }
+#sky > div, #sky > svg { position: absolute; }
+.low, .glow, .fog, .sea { left: 0; right: 0; bottom: 34%; }
+.low { height: 25%; background: var(--sky-2); }
+.glow { height: 12%; background: var(--sky-3); }
+.sun { left: var(--sun-x); bottom: calc(34% + 14px + var(--y) * (66% - 268px)); width: 104px; height: 104px; margin: 0 0 -52px -52px; border-radius: 50%; background: var(--sky-7); }
+.anacapa, .cruz { bottom: calc(34% - 1px); fill: var(--sky-4); }
+.anacapa { left: 5%; width: 30%; height: 26px; opacity: 0.75; }
+.cruz { left: 26%; width: 88%; height: 62px; }
+.sea { bottom: 0; height: 34%; background: var(--sky-5); }
+.waves { left: 0; bottom: 0; width: 100%; height: 34%; fill: var(--paper); opacity: 0.14; }
+.glints { left: var(--sun-x); bottom: 74px; width: 130px; height: calc(34% - 76px); margin-left: -65px; fill: var(--sky-7); opacity: var(--shine); }
+.pier { right: 0; bottom: calc(17% - 22px); width: 88%; aspect-ratio: 400 / 132; fill: var(--sky-6); }
+.clouds { left: 0; bottom: 42%; width: 100%; height: 26%; fill: color-mix(in srgb, var(--sky-2), var(--paper) 35%); }
+.fog { height: 9%; background: var(--sky-2); opacity: 0.8; }
+.rain { left: 0; bottom: 34%; width: 100%; height: 36%; fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; opacity: 0.6; }
+.clouds, .more, .fog, .rain { display: none; }
+#sky:is([data-look="some"], [data-look="cloudy"], [data-look="rain"]) .clouds,
+#sky:is([data-look="cloudy"], [data-look="rain"]) .more,
+#sky[data-look="fog"] .fog, #sky[data-look="rain"] .rain { display: block; }
+
+#sky > .read { position: relative; padding: 26px 26px 0; }
+#sky h2 { font-size: 20px; line-height: 1.3; letter-spacing: 0; }
+.temp { min-height: 99px; margin: 2px 0 0 -4px; font-size: 104px; line-height: 0.95; font-weight: 600; letter-spacing: -0.05em; }
+.line { margin-top: 8px; font-size: 18px; line-height: 1.4; }
+#sky > .foot { left: 26px; right: 16px; bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; font-size: 16px; line-height: 1.45; color: var(--paper); pointer-events: none; }
+.foot a, .foot button { pointer-events: auto; }
+.foot a { color: inherit; white-space: nowrap; }
+.foot button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--paper); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.foot :focus-visible { outline-color: var(--paper); }
+/* The slider is the whole card, and its handle is as wide as the sun, so a phone can grab it anywhere near the sun */
+#sky input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; appearance: none; -webkit-appearance: none; background: none; touch-action: pan-y; cursor: grab; }
+#sky input:active { cursor: grabbing; }
+#sky input::-webkit-slider-runnable-track { height: 100%; }
+#sky input::-webkit-slider-thumb { -webkit-appearance: none; width: 104px; height: 100%; }
+#sky input::-moz-range-track { height: 100%; }
+#sky input::-moz-range-thumb { width: 104px; height: 100%; border: 0; border-radius: 0; }
+#sky:has(input:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
+#sky:not(.ready) :is(input, .hint) { display: none; }
+
+footer { padding: 36px 0 60px; border-top: 1px solid var(--line); }
+.lost { padding: 72px 0 160px; }
+.lost p { margin-top: 20px; }
+
+@media (max-width: 480px) {
+  .now { gap: 48px 0; }
+  #songs { gap: 32px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sleeve svg { transition: none; }
+  #songs a:hover svg, #songs a:focus-visible svg { transform: none; }
+}

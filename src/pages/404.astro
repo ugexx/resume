@@ -1,14 +1,11 @@
 ---
-import Film from "../layouts/Film.astro";
+import Page from "../layouts/Page.astro";
 ---
-<Film film="lost" title="Page not found — Colton Fouch" description="This page doesn't exist." noindex>
-  <main id="m">
-    <section class="s r" id="lost" data-shot>
-      <div>
-        <h1>Page not found</h1>
-        <p>That page doesn’t exist. It may have moved.</p>
-        <div class="go"><a class="b m" href="/">Back to home</a></div>
-      </div>
-    </section>
+<Page title="Page not found — Colton Fouch" description="This page doesn't exist." noindex>
+  <header class="top"><a href="/">Colton Fouch</a></header>
+  <main id="main" class="lost">
+    <h1>Page not found</h1>
+    <p>That page doesn’t exist. It may have moved.</p>
+    <p><a href="/">Back to home</a></p>
   </main>
-</Film>
+</Page>

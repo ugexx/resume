@@ -1,0 +1,46 @@
+---
+/* The window on Ventura: Anacapa and Santa Cruz Island, the pier, and a sun you can drag. src/scripts/sky.js runs it. */
+const glints = [[67, 10], [62, 12], [54, 14], [44, 33], [49, 30], [50, 30], [57, 27], [47, 27], [48, 27], [50, 43], [36, 45], [51, 44], [48, 38], [40, 55], [40, 57], [33, 68], [20, 93], [30, 55], [12, 105], [40, 64], [23, 92], [4, 116]];
+const waves = [[24, 30, 44], [120, 52, 30], [262, 22, 38], [40, 150, 58], [196, 168, 72], [300, 140, 34], [270, 214, 60]];
+const piles = Array.from({ length: 15 }, (_, i) => 14 + i * 26);
+const rails = Array.from({ length: 24 }, (_, i) => 88 + i * 13);
+const drops = Array.from({ length: 40 }, (_, i) => [14 + (i % 8) * 46 + (Math.floor(i / 8) % 2) * 23, 12 + Math.floor(i / 8) * 60 + ((i * 7) % 5) * 8]);
+---
+<section id="sky" aria-label="Weather in Ventura">
+  <div class="low" aria-hidden="true"></div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="sun" aria-hidden="true"></div>
+  <svg class="anacapa" aria-hidden="true" viewBox="96 36 166 24" preserveAspectRatio="none"><path d="M96 60 108 47 124 42 141 46 150 53 158 50 171 40 190 37 205 44 212 52 222 51 236 45 250 47 262 60Z" /></svg>
+  <svg class="cruz" aria-hidden="true" viewBox="420 5 552 55" preserveAspectRatio="none"><path d="M420 60 452 47 486 41 512 29 548 24 574 15 604 19 628 11 662 6 690 14 716 12 748 21 784 19 816 30 850 33 892 44 930 48 972 60Z" /></svg>
+  <svg class="clouds" aria-hidden="true" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">
+    <path d="M28 66a20 20 0 0 1 20-20 30 30 0 0 1 56-7 23 23 0 0 1 40 11 16 16 0 0 1 6 16z" />
+    <path class="more" d="M196 128a18 18 0 0 1 18-18 34 34 0 0 1 64-8 25 25 0 0 1 43 12 14 14 0 0 1 5 14z" />
+    <path class="more" d="M-24 176a18 18 0 0 1 18-18 30 30 0 0 1 56-7 24 24 0 0 1 42 11 14 14 0 0 1 5 14z" />
+  </svg>
+  <div class="fog" aria-hidden="true"></div>
+  <div class="sea" aria-hidden="true"></div>
+  <svg class="waves" aria-hidden="true" viewBox="0 0 360 230" preserveAspectRatio="xMidYMin slice">{waves.map(([x, y, w]) => <rect x={x} y={y} width={w} height="3" rx="1.5" />)}</svg>
+  <svg class="glints" aria-hidden="true" viewBox="0 0 130 230" preserveAspectRatio="xMidYMin slice">{glints.map(([x, w], i) => <rect x={x} y={4 + i * 10} width={w} height="4" rx="2" />)}</svg>
+  <svg class="pier" aria-hidden="true" viewBox="0 -10 400 132" preserveAspectRatio="xMaxYMax meet">
+    <path d="M0 34H400V43H0ZM0 20H400V22.5H0ZM16 34V8L12 8 46-6 80 8 76 8V34Z" />
+    {rails.map((x) => <rect x={x} y="22" width="2" height="13" />)}
+    {piles.map((x) => <rect x={x} y="42" width="6" height={Math.round(50 + x * 0.075)} />)}
+    {piles.filter((_, i) => i % 2 === 0).map((x) => <path d={`M${x + 5} 46 ${x + 27} 78 ${x + 25} 80 ${x + 3} 48Z`} />)}
+    {[130, 234, 338].map((x) => <path d={`M${x} 34V-8H${x + 11}V-5H${x + 3}V34Z`} />)}
+  </svg>
+  <svg class="rain" aria-hidden="true" viewBox="0 0 360 320" preserveAspectRatio="xMidYMid slice">{drops.map(([x, y]) => <path d={`M${x} ${y}l-6 20`} />)}</svg>
+
+  <div class="read">
+    <h2>Ventura</h2>
+    <p class="temp"></p>
+    <p class="line"></p>
+  </div>
+  <input type="range" aria-label="Move the sun through today" min="0" max="1439" step="1" />
+  <div class="foot">
+    <p><span class="hint">Drag the sun<br /></span>Weather by <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    <button type="button" hidden>Back to now</button>
+  </div>
+</section>
+<script>
+  import "../scripts/sky.js";
+</script>

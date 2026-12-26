@@ -199,7 +199,7 @@
 }
 @media (prefers-reduced-motion: reduce) { :root { --fx-dur-fast: 0ms; --fx-dur: 0ms; --fx-dur-slow: 0ms; } }
 
-/* The plain page. White, ink and one blue. */
+/* The page: Riptide. */
 @font-face {
   font-family: "Schibsted Grotesk";
   font-style: normal;
@@ -217,28 +217,51 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  --paper: #ffffff;
-  --ink: #0f1720;
-  --muted: #46525f;
-  --line: #d5dce3;
-  --link: #0b57d0;
-  --shadow: #0f172038;
+  /* Riptide, from the gradientarchive.com card. scripts/riptide.mjs reads these to draw the currents. */
+  --riptide-mist: #D8F5F3;
+  --riptide-surf: #3EA3E1;
+  --riptide-ocean: #2475C4;
+  --riptide-cobalt: #1A5CAC;
+  --riptide-abyss: #080D14;
+  --riptide-foam: #F7FDFD; /* mist, nearly white: the shallows */
+
+  /* On the shallows */
+  --paper: var(--riptide-foam);
+  --ink: var(--riptide-abyss);
+  --muted: #33495F;
+  --line: #1A5CAC38;
+  --link: var(--riptide-cobalt);
+  --link-line: var(--riptide-surf);
+  --focus: var(--riptide-cobalt);
+  --shadow: #0F2F5C40;
+  --glass: #FFFFFF8C;
+  --glass-edge: #FFFFFFD9;
+  --glass-shadow: #1A5CAC29;
+
+  /* On the deep water: the top of the page, the footer and the 404 */
+  --deep-ink: #F1FCFB;
+  --deep-link: var(--riptide-mist);
+  --deep-link-line: var(--riptide-surf);
+  --deep-focus: var(--riptide-mist);
+
+  --select: var(--riptide-surf);
+  --select-ink: var(--riptide-abyss);
 
   /* Album sleeves (shown while a cover loads) and the four records: disc, dots, minute dots */
-  --sleeve-1: #dbe7fb; --disc-1: #0b57d0; --dot-1: #cfe1ff; --minute-1: #ffffff;
-  --sleeve-2: #ffe0d6; --disc-2: #ff6a45; --dot-2: #5a1a08; --minute-2: #2b0a02;
-  --sleeve-3: #d6eee3; --disc-3: #0d4f3f; --dot-3: #a8e6c8; --minute-3: #ffffff;
-  --sleeve-4: #ffefc7; --disc-4: #ffc43a; --dot-4: #6b4600; --minute-4: #331f00;
+  --sleeve-1: #C4E3F5; --disc-1: #1A5CAC; --dot-1: #A9DDF5; --minute-1: #FFFFFF;
+  --sleeve-2: #D8F5F3; --disc-2: #3EA3E1; --dot-2: #0B2C57; --minute-2: #080D14;
+  --sleeve-3: #C9DDF2; --disc-3: #080D14; --dot-3: #3EA3E1; --minute-3: #D8F5F3;
+  --sleeve-4: #CFEFF0; --disc-4: #9FDDE6; --dot-4: #1A5CAC; --minute-4: #080D14;
 
-  /* Ventura at five heights of the sun. src/scripts/sky.js blends between them.
+  /* Ventura at five heights of the sun, leaning toward Riptide. src/scripts/sky.js blends between them.
      Order: sky, low sky, glow at the horizon, islands, sea, pier, sun or moon. */
-  --sky-night: #0f1b3a #142348 #1a2c57 #22355f #0a1430 #050b1e #f1eddc;
-  --sky-dusk: #3f3a78 #6a4b86 #b0607f #3a2f63 #1f2656 #0f1436 #f1eddc;
-  --sky-sunset: #f59a72 #ffb27c #ffd09a #a85a63 #35557f #1c2347 #fff3cf;
-  --sky-low: #9fd0ee #c3dfec #f7e3c0 #7f9fb8 #2f7aa8 #143a57 #fff6da;
-  --sky-noon: #83c5f0 #a5d5f3 #cbe7f7 #6d9dbf #1f73a6 #0f3d5e #fffbea;
-  --sky-ink-day: #0b1c2c;
-  --sky-ink-night: #ffffff;
+  --sky-night: #0A1A33 #0E2647 #143F78 #1A4A88 #0A1D3A #050A12 #D8F5F3;
+  --sky-dusk: #1D3F7D #3F5FA3 #A07AA6 #24457F #143563 #080F1E #E6F6F2;
+  --sky-sunset: #F0A184 #F9BB92 #FFD9AE #6F6C9C #1F5A97 #0C1D38 #FFF3CF;
+  --sky-low: #8CCBEE #B9E3F0 #F3E8CB #5F94C4 #1B5C9C #0C2A4E #FFF6DA;
+  --sky-noon: #62B5E8 #98D3EF #D8F5F3 #4A8CC8 #195C9F #0A2648 #FFFBEA;
+  --sky-ink-day: #020407;
+  --sky-ink-night: #FFFFFF;
   /* What the card shows before the script runs: early afternoon */
-  --sky-1: #9fd0ee; --sky-2: #c3dfec; --sky-3: #f7e3c0; --sky-4: #7f9fb8; --sky-5: #2f7aa8; --sky-6: #143a57; --sky-7: #fff6da;
+  --sky-1: #8CCBEE; --sky-2: #B9E3F0; --sky-3: #F3E8CB; --sky-4: #5F94C4; --sky-5: #1B5C9C; --sky-6: #0C2A4E; --sky-7: #FFF6DA;
 }

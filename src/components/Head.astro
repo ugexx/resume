@@ -6,7 +6,7 @@ export interface Props {
   noindex?: boolean;
 }
 const { title, description, image = "/share.jpg", noindex = false } = Astro.props;
-const themeColor = "rgb(255 255 255)";
+const themeColor = "rgb(8 13 20)"; // --riptide-abyss
 const siteUrl = "https://coltonfouch.com";
 const imageUrl = new URL(image, siteUrl).href;
 ---

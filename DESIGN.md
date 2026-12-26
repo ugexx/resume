@@ -1,20 +1,15 @@
 ---
 name: FOUCH
-description: Colton Fouch's site on the FOUCH Studio and Cream Coast system.
+description: Colton Fouch's site in the Riptide color style.
 colors:
-  night: "#05070D"
-  graphite: "#11141C"
-  paper: "#F4F1EA"
-  sunset-orange: "#FF7F45"
-  adobe-cream: "#F1E6D2"
-  paper-surface: "#FBF6EC"
-  umber: "#3A2A1F"
-  low-sun: "#B2533A"
-  low-sun-text: "#93412B"
-  on-primary-light: "#FFF8EE"
-  muted-dark: "#A3A9B6"
-  muted-light: "#5E5044"
-  dusk-pink: "#F4B6C2"
+  mist: "#D8F5F3"
+  surf: "#3EA3E1"
+  ocean: "#2475C4"
+  cobalt: "#1A5CAC"
+  abyss: "#080D14"
+  foam: "#F7FDFD"
+  muted: "#33495F"
+  deep-ink: "#F1FCFB"
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
@@ -48,26 +43,42 @@ spacing:
   xl: "48px"
   xxl: "96px"
 components:
-  button-primary:
-    backgroundColor: "{colors.sunset-orange}"
-    textColor: "{colors.night}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
-    height: "44px"
-  button-primary-hover:
-    backgroundColor: "#FF925F"
-    textColor: "{colors.night}"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.md}"
-    padding: "0 16px"
-    height: "44px"
+  link:
+    textColor: "{colors.cobalt}"
+  link-hover:
+    textColor: "{colors.abyss}"
+  link-deep:
+    textColor: "{colors.mist}"
+  selection:
+    backgroundColor: "{colors.surf}"
+    textColor: "{colors.abyss}"
 ---
+
+## Riptide
+
+**Current since Dec 2026. This supersedes the plain white page.** The layout, copy and Schibsted Grotesk type are the same; the color is Riptide, after the gradientarchive.com card. The page runs like the card: deep water at the top, luminous shallows through the middle, deep water again at the footer.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--riptide-mist` | `#D8F5F3` | The bright band, links and focus rings on deep water |
+| `--riptide-surf` | `#3EA3E1` | Link underlines, selection, a record. Never small text on the shallows |
+| `--riptide-ocean` | `#2475C4` | The body of the currents |
+| `--riptide-cobalt` | `#1A5CAC` | Links and focus rings on the shallows |
+| `--riptide-abyss` | `#080D14` | Ink on the shallows, the ground of deep water |
+| `--riptide-foam` | `#F7FDFD` | Mist, nearly white: the page ground |
+| `--muted` | `#33495F` | Second-level text on the shallows |
+| `--deep-ink` | `#F1FCFB` | Text on deep water |
+
+- **Currents.** `scripts/riptide.mjs` reads the tokens and draws the art in `src/assets/riptide/`: `hero-wide`, `hero-tall` (below 932px, where the portrait and the first line stack), `lost` (the 404), `shallows` and `undertow` (the footer). Run it again after changing a Riptide color. The build doesn't run it.
+- **Words stay off the bright band.** Each current is shaped around the text over it. If you move the text or change a shape, check the contrast again at phone, laptop and wide sizes.
+- **Deep water** (`.top`, `.intro`, `.lost`, `footer`) swaps `--ink`, `--link` and `--focus` for the `--deep-*` set.
+- **Glass.** One sheet, behind the work list (`--glass`). Don't add more.
+- **Records and Ventura.** The four records use the palette. The sky leans toward Riptide but keeps its warm sunset and its day and night logic. Its day ink is `#020407`, which keeps the words at 4.5:1 as the sky changes.
+- Nothing moves until someone touches it.
 
 ## Overview
 
-**Superseded in Dec 2026.** The site is one plain white page: Schibsted Grotesk, ink text, one blue for links, hairlines between sections. Color lives in two places only, the four records and the Ventura card. Tokens are under "The plain page" in `src/styles/tokens.css`. Nothing moves until someone touches it. The notes below describe the earlier FOUCH Studio look and are kept for reference.
+**Superseded in Dec 2026,** first by a plain white page and then by Riptide above. The plain page was: Schibsted Grotesk, ink text, one blue for links, hairlines between sections. Color lives in two places only, the four records and the Ventura card. The notes below, and the type in the header of this file, describe the earlier FOUCH Studio look and are kept for reference.
 
 **Creative North Star: "Studio supply sheet."**
 

@@ -71,7 +71,7 @@ function draw() {
   });
   colors.forEach((c, k) => card.style.setProperty(`--sky-${k + 1}`, `rgb(${c.join(" ")})`));
   const light = colors[0].map((v) => v / 255).map((v) => (v <= 0.04 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, k) => a + v * [0.2126, 0.7152, 0.0722][k], 0);
-  card.style.setProperty("--sky-ink", `var(--sky-ink-${light > 0.19 ? "day" : "night"})`);
+  card.style.setProperty("--sky-ink", `var(--sky-ink-${light > 0.182 ? "day" : "night"})`);
 
   /* The sun sits under the finger that drags it. After dark, the moon waits on the side the sun left by. */
   card.style.setProperty("--x", (sunny ? (m - lo) / (hi - lo) : m < rise ? 0.04 : 0.96).toFixed(4));
